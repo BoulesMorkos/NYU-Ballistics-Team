@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballistic Studies Group Publications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a bright violet nameplate over a stratified-soil section; below it, a year rail and the record of papers, like a boring log. People pages reuse the rail for name and facts. */
+:root{
+  --violet:#57068c;        /* NYU violet */
+  --ultra:#8900e1;         /* NYU ultra violet */
+  --ink:#1d1424;
+  --muted:#6a5f72;
+  --paper:#ffffff;
+  --wash:#f5eefd;
+  --rule:#e3d8ea;
+  --on-violet:#ffffff;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  color-scheme:light;
+}
+/* single light theme by request: bright NYU violets on white */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ultra);outline-offset:2px;border-radius:4px}
+[hidden]{display:none !important}
+
+.strip{background:#57068c;color:#efe3fa;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.strip .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.hero{background:linear-gradient(135deg,#8900e1 0%,#7b00cc 55%,#6a08b0 100%);color:var(--on-violet);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:end;padding-top:clamp(1.25rem,3vw,2rem);padding-bottom:0}
+.sitenav{grid-column:1 / -1;display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:clamp(1rem,3vw,2rem)}
+.sitenav a{color:#fff;text-decoration:none;font-weight:650;font-size:.9rem;padding:.4rem .95rem;border-radius:999px;border:1px solid rgba(255,255,255,.4)}
+.sitenav a:hover{background:rgba(255,255,255,.14)}
+.sitenav a[aria-current="page"]{background:#fff;color:#57068c;border-color:#fff}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 .9rem}
+h1{margin:0;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(2.1rem,6.4vw,4.6rem);line-height:.92;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,3.4vw,2.3rem);margin:.6rem 0 0;opacity:.95}
+.lede{max-width:60ch;margin:1.1rem 0 0;color:#f6efff;font-size:1rem}
+.stats{display:flex;gap:0;margin-top:2rem;border-top:1px solid rgba(255,255,255,.3)}
+.stat{padding:1rem 1.4rem 1.3rem 0;margin-right:1.4rem;border-right:1px solid rgba(255,255,255,.3)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-stretch:110%;font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.strata{align-self:stretch;display:flex;align-items:flex-end}
+.strata svg{width:100%;height:auto;display:block}
+
+/* toolbar */
+.tools{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding-top:.9rem;padding-bottom:.9rem}
+.search{flex:1 1 240px;position:relative}
+.search input{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:var(--wash);border:1px solid var(--rule);border-radius:999px;padding:.6rem 1rem .6rem 2.4rem}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+.group{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.group-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:.2rem}
+.chip{font:inherit;font-size:.85rem;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.38rem .8rem;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center}
+.chip:hover{border-color:var(--violet)}
+.chip .n{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--paper)}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.8}
+
+/* record */
+main .wrap{padding-top:1.5rem;padding-bottom:4rem}
+.result-line{font-size:.85rem;color:var(--muted);margin:0 0 1rem}
+.year{display:grid;grid-template-columns:120px 1fr;gap:1.5rem;border-top:2px solid var(--ink);padding-top:1rem;margin-top:1.75rem}
+.year:first-of-type{margin-top:0}
+.year h2{margin:0;font-stretch:125%;font-weight:800;font-size:2.4rem;line-height:1;color:var(--violet);font-variant-numeric:tabular-nums;position:sticky;top:78px;align-self:start}
+.year h2 small{display:block;font-stretch:100%;font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+ol.pubs{list-style:none;margin:0;padding:0;display:grid}
+.pub{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;padding:1rem 0 1.1rem;border-bottom:1px solid var(--rule)}
+.pub:last-child{border-bottom:0}
+.type{grid-row:span 4;width:4.6rem;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding-top:.35rem}
+.type i{display:block;height:4px;border-radius:2px;margin-bottom:.35rem;background:var(--violet)}
+.type.c i{background:repeating-linear-gradient(90deg,var(--violet) 0 6px,transparent 6px 9px)}
+.type.p i{background:repeating-linear-gradient(90deg,var(--violet) 0 2px,transparent 2px 5px)}
+.type.b i{background:linear-gradient(var(--violet) 0 1px,transparent 1px 3px,var(--violet) 3px 4px)}
+.type.o i{background:var(--rule)}
+.type span{color:var(--muted)}
+.title{margin:0;font-family:var(--serif);font-weight:500;font-size:1.18rem;line-height:1.32;text-wrap:balance;max-width:68ch}
+.authors{margin:.15rem 0 0;font-size:.9rem;color:var(--muted)}
+.authors .team{color:var(--ink);font-weight:650}
+.authors .pi{color:var(--violet);font-weight:700}
+.venue{margin:0;font-family:var(--serif);font-style:italic;font-size:.98rem;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.35rem;font-size:.82rem;font-weight:600;align-items:center}
+.actions a,.actions button{font:inherit;color:var(--violet);background:none;border:0;padding:0;cursor:pointer;text-decoration:none;border-bottom:1px solid transparent}
+.actions a:hover,.actions button:hover{border-bottom-color:currentColor}
+.actions a.pdf{background:var(--violet);color:var(--paper);padding:.15rem .6rem;border-radius:999px;border:0}
+.actions a.pdf:hover{background:var(--ultra)}
+.actions .oa{font-weight:500;font-size:.72rem;opacity:.85;margin-left:.25rem}
+mark{background:color-mix(in srgb,var(--ultra) 22%,transparent);color:inherit;border-radius:2px}
+.empty{padding:3rem 0;color:var(--muted);font-size:1rem}
+.empty button{font:inherit;color:var(--violet);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
+/* people overview */
+.people-intro{max-width:68ch;color:var(--muted);margin:0 0 1.5rem}
+.role-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ultra);margin:0 0 .75rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.card{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start;padding:1.4rem;border:1px solid var(--rule);border-radius:14px;text-decoration:none;color:inherit;background:var(--paper);transition:border-color .15s, box-shadow .15s}
+.card:hover{border-color:var(--ultra);box-shadow:0 6px 24px -12px rgba(137,0,225,.45)}
+.card.lead{grid-column:1 / -1;border-top:4px solid var(--ultra)}
+.cards.co{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.co .card{grid-template-columns:1fr}
+/* projects */
+.proj{display:grid;gap:1.25rem}
+.proj-card{border:1px solid var(--rule);border-left:5px solid var(--ultra);border-radius:14px;padding:1.4rem 1.5rem;display:grid;gap:.5rem}
+.proj-num{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.proj-num b{color:#fff;background:var(--violet);border-radius:999px;padding:.15rem .65rem;letter-spacing:.06em}
+.proj-card h2{margin:0;font-stretch:108%;font-weight:750;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.25;text-wrap:balance;max-width:60ch}
+.proj-card dl{margin:.25rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.92rem}
+.proj-card dt{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+.proj-card dd{margin:0}
+.proj-card p{margin:.2rem 0 0;font-family:var(--serif);font-size:1.05rem;line-height:1.5;max-width:68ch}
+.proj-card .go{justify-self:start;margin-top:.4rem;font-size:.88rem;font-weight:700;color:#fff;background:var(--violet);text-decoration:none;border-radius:999px;padding:.45rem 1rem}
+.proj-card .go:hover{background:var(--ultra)}
+/* media page */
+.who{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
+.who span{font-size:.72rem;font-weight:650;color:var(--violet);background:var(--wash);border:1px solid var(--rule);border-radius:999px;padding:.05rem .55rem}
+.mono{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#8900e1,#57068c);color:#fff;display:grid;place-items:center;font-stretch:115%;font-weight:800;font-size:1.35rem;letter-spacing:.02em}
+.card.lead .mono{width:112px;height:112px;font-size:1.8rem}
+.card .mono.photo,.card.lead .mono.photo{width:120px;height:120px}
+img.mono.photo{object-fit:cover;object-position:center 30%;background:#fff;border:3px solid #fff;box-shadow:0 0 0 2px var(--ultra);padding:0}
+.card h3{margin:0;font-stretch:110%;font-weight:750;font-size:1.35rem;line-height:1.15}
+.card .pos{margin:.2rem 0 0;font-size:.92rem;color:var(--muted)}
+.card .sum{margin:.7rem 0 0;font-family:var(--serif);font-size:1.05rem;line-height:1.45;max-width:65ch}
+.card .go{margin-top:.8rem;font-size:.85rem;font-weight:700;color:var(--violet)}
+.section-gap{margin-top:2rem}
+
+/* profile page */
+.back{display:inline-block;margin-bottom:1.25rem;font-size:.88rem;font-weight:650;color:var(--violet);text-decoration:none}
+.back:hover{text-decoration:underline}
+.prof-head{display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:center;padding-bottom:1.5rem;border-bottom:2px solid var(--ink)}
+.prof-head .mono{width:96px;height:96px;font-size:2rem}
+.prof-head .mono.photo{width:140px;height:140px}
+.prof-head h2{margin:0;font-stretch:120%;font-weight:800;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1;text-wrap:balance}
+.prof-head h2 small{font-stretch:100%;font-weight:500;font-size:.45em;color:var(--muted);margin-left:.4rem;letter-spacing:.02em}
+.prof-head .pos{margin:.45rem 0 0;font-size:1rem;color:var(--muted)}
+.prof-body{display:grid;grid-template-columns:1fr 300px;gap:2.5rem;margin-top:1.75rem}
+.bio p{font-family:var(--serif);font-size:1.12rem;line-height:1.6;margin:0 0 1rem;max-width:65ch}
+.prof-body h3{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ultra);margin:2rem 0 .75rem}
+.prof-body h3:first-child{margin-top:0}
+ul.hl{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+ul.hl li{padding-left:1.1rem;position:relative;max-width:65ch}
+ul.hl li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ultra)}
+.facts{background:var(--wash);border-radius:14px;padding:1.25rem 1.3rem;align-self:start;position:sticky;top:1rem}
+.facts dl{margin:0;display:grid;gap:.85rem}
+.facts dt{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:.15rem 0 0;font-size:.93rem}
+.facts .links{display:grid;gap:.35rem;margin-top:.2rem}
+.facts .links a{color:var(--violet);font-weight:650;text-decoration:none;font-size:.9rem}
+.facts .links a:hover{text-decoration:underline}
+ol.media{list-style:none;margin:0;padding:0;display:grid}
+ol.media li{display:grid;grid-template-columns:140px 1fr;gap:.25rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+ol.media li:last-child{border-bottom:0}
+.m-src{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.m-src span{display:block;font-weight:500;color:var(--muted);letter-spacing:0;font-variant-numeric:tabular-nums}
+.m-title a{font-family:var(--serif);font-size:1.06rem;line-height:1.35;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.m-title a:hover{color:var(--violet);border-bottom-color:var(--violet)}
+.m-title p{margin:.2rem 0 0;font-size:.88rem;color:var(--muted);max-width:65ch}
+
+/* students */
+.stu-group{display:grid;grid-template-columns:120px 1fr;gap:1.5rem;border-top:2px solid var(--ink);padding-top:1rem;margin-top:1.75rem}
+.stu-group:first-of-type{margin-top:0}
+.stu-group h2{margin:0;font-stretch:115%;font-weight:800;font-size:1.25rem;line-height:1.1;color:var(--violet);position:sticky;top:1rem;align-self:start}
+.stu-group h2 small{display:block;font-stretch:100%;font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+ol.stu{list-style:none;margin:0;padding:0;display:grid}
+.stu li{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;padding:1rem 0 1.1rem;border-bottom:1px solid var(--rule)}
+.stu li:last-child{border-bottom:0}
+.stu .mono{width:48px;height:48px;font-size:1rem;grid-row:span 5}
+.stu h3{margin:0;font-stretch:108%;font-weight:750;font-size:1.15rem}
+.stu .deg{margin:0;font-size:.9rem;color:var(--muted)}
+.stu .deg b{color:var(--ink);font-weight:650}
+.stu .thesis{margin:.15rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.02rem;max-width:68ch}
+.stu .topic{margin:.15rem 0 0;font-size:.92rem;max-width:68ch}
+.stu .now{margin:.15rem 0 0;font-size:.88rem;color:var(--muted)}
+.stu .act{display:flex;gap:.9rem;margin-top:.3rem;font-size:.82rem;font-weight:650}
+.stu .act a,.stu .act button{font:inherit;color:var(--violet);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.stu .act a:hover,.stu .act button:hover{text-decoration:underline}
+.stu .awards{list-style:none;margin:.35rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.stu .awards li{font-size:.78rem;font-weight:650;color:#5a3a00;background:#fff4d6;border:1px solid #f0d58a;border-radius:999px;padding:.12rem .6rem}
+.stu .awards li::before{content:"\2605  ";color:#c48a00}
+.stu .smedia{display:grid;gap:.2rem;margin-top:.4rem;font-size:.85rem}
+.stu .smedia span{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stu .smedia a{color:var(--violet);text-decoration:none}
+.stu .smedia a:hover{text-decoration:underline}
+.stu .act{flex-wrap:wrap}
+.sgroup{margin-top:2rem}
+.sgroup:first-child{margin-top:0}
+.sgroup-h{display:flex;align-items:baseline;gap:.6rem;margin:0 0 1rem;padding-top:.9rem;border-top:2px solid var(--ink);font-stretch:112%;font-weight:800;font-size:1.3rem;color:var(--violet)}
+.sgroup-h span{font-stretch:100%;font-size:.8rem;font-weight:600;color:var(--muted)}
+.cards.scards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scard{grid-template-columns:1fr;align-content:start}
+.scard .mono{width:96px;height:96px;font-size:1.6rem}
+.scard img.mono.photo{width:96px;height:96px}
+.scard h3{font-size:1.18rem}
+.scard .sline{margin:.55rem 0 0;font-family:var(--serif);font-size:.98rem;line-height:1.4;color:var(--ink)}
+.scard .acount{margin:.5rem 0 0;font-size:.78rem;font-weight:700;color:#9a6b00}
+.sthesis{font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.45;margin:0 0 .8rem;max-width:65ch}
+.muted{color:var(--muted)}
+.linkbtn{font:inherit;font-weight:650;font-size:.9rem;color:var(--violet);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.linkbtn:hover{text-decoration:underline}
+.badge{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ultra);border-radius:999px;padding:.1rem .5rem;margin-left:.45rem;vertical-align:middle}
+@media (max-width:1000px){.cards.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.stu-group{grid-template-columns:1fr;gap:.5rem}.stu-group h2{position:static}}
+@media (max-width:480px){.stu li{grid-template-columns:1fr}.stu .mono{grid-row:auto}}
+
+footer{background:var(--wash);border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+footer .wrap{padding-top:1.6rem;padding-bottom:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer b{color:var(--ink)}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .strata{display:none}
+  .year{grid-template-columns:1fr;gap:.5rem}
+  .year h2{position:static}
+  .year h2 small{display:inline;margin-left:.6rem}
+  .cards,.cards.co,.cards.scards{grid-template-columns:1fr}
+  .proj-card dl{grid-template-columns:1fr}
+  .prof-body{grid-template-columns:1fr}
+  .facts{position:static}
+}
+@media (max-width:480px){
+  .pub{grid-template-columns:1fr}
+  .type{grid-row:auto;width:auto;display:flex;align-items:center;gap:.5rem}
+  .type i{width:22px;margin:0}
+  .stat{padding-right:1rem;margin-right:1rem}
+  .stat b{font-size:1.6rem}
+  .card{grid-template-columns:1fr}
+  .prof-head{grid-template-columns:1fr}
+  ol.media li{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: no-preference){
+  .trace{stroke-dasharray:6 6;animation:drift 6s linear infinite}
+  @keyframes drift{to{stroke-dashoffset:-48}}
+}
+.proj-links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.proj-card button.go{border:0;cursor:pointer;font-family:inherit;margin-top:.4rem}
+.proj-links a.go{background:transparent;color:var(--violet);box-shadow:inset 0 0 0 2px var(--violet)}
+.projbar{background:linear-gradient(180deg,#f5ecfc,#fff);border-bottom:1px solid var(--rule)}
+.projbar .wrap{padding-top:1.4rem;padding-bottom:1.4rem}
+.projbar-h{margin:0 0 .7rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.projbar-grid{display:grid;grid-template-columns:minmax(0,.8fr) repeat(2,minmax(0,1.6fr));gap:.8rem}
+@media (max-width:760px){.projbar-grid{grid-template-columns:1fr}}
+.pcard{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:.35rem;background:#fff;border:2px solid #d9c4ec;border-radius:14px;padding:1rem 1.1rem;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.pcard:hover{border-color:var(--violet);box-shadow:0 6px 18px rgba(87,6,140,.14);transform:translateY(-1px)}
+.pcard .pc-num{font-size:1.05rem;font-weight:800;color:var(--violet)}
+.pcard .pc-title{font-size:.86rem;line-height:1.35;color:var(--muted)}
+.pcard .pc-n{margin-top:auto;font-size:.84rem;color:var(--muted)}
+.pcard .pc-n b{font-size:1.25rem;color:var(--ink);margin-right:.2rem}
+.pcard[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);box-shadow:0 8px 22px rgba(87,6,140,.28)}
+.pcard[aria-pressed="true"] .pc-num,.pcard[aria-pressed="true"] .pc-title,.pcard[aria-pressed="true"] .pc-n,.pcard[aria-pressed="true"] .pc-n b{color:#fff}
+.pcard:focus-visible{outline:3px solid #8900e1;outline-offset:2px}
+.role-label .rtag{display:inline-block;margin:0 .45rem .35rem 0;padding:.22rem .6rem;border:1.5px solid var(--ultra);border-radius:999px;letter-spacing:.08em}
+.role-label .rtag.pi{background:var(--ultra);color:#fff}
+.mfilters{display:flex;flex-direction:column;gap:.7rem;padding:1.2rem 0 1.4rem;margin-bottom:1rem;border-bottom:1px solid var(--rule)}
+.mfilters .result-line{margin:0}
+.linkbtn{font:inherit;background:none;border:0;padding:0;color:var(--violet);font-weight:700;cursor:pointer;text-decoration:underline}
+#years .chip,.mfilters .chip{padding:.3rem .65rem;font-size:.82rem}
+.cards.pi-list{display:grid;grid-template-columns:1fr;gap:1.4rem}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span>NYU Tandon School of Engineering</span><span>Civil &amp; Urban Engineering · Brooklyn, NY</span></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="sitenav" aria-label="Site">
+      <a href="#publications" id="nav-publications">Publications</a>
+      <a href="#pis" id="nav-people">PIs</a>
+      <a href="#students" id="nav-students">Students</a>
+      <a href="#projects" id="nav-projects">Projects</a>
+      <a href="#media" id="nav-media">Media</a>
+    </nav>
+    <div>
+      <p class="kicker">Rapid penetration of projectiles into soil</p>
+      <h1>Ballistic Studies Group</h1>
+      <p class="sub" id="heroSub">Publications</p>
+      <p class="lede" id="heroLede"></p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="strata" aria-hidden="true">
+      <svg viewBox="0 0 320 300" role="presentation">
+        <rect x="0" y="40" width="320" height="52" fill="#9a2ee8"/>
+        <rect x="0" y="92" width="320" height="64" fill="#a94ded"/>
+        <rect x="0" y="156" width="320" height="58" fill="#b96cf1"/>
+        <rect x="0" y="214" width="320" height="86" fill="#c98df5"/>
+        <g fill="#ffffff" opacity=".2">
+          <circle cx="30" cy="60" r="2"/><circle cx="90" cy="74" r="1.6"/><circle cx="250" cy="58" r="2"/><circle cx="290" cy="80" r="1.4"/>
+          <circle cx="40" cy="120" r="1.4"/><circle cx="120" cy="138" r="2"/><circle cx="270" cy="110" r="1.6"/>
+          <circle cx="60" cy="190" r="2.2"/><circle cx="220" cy="176" r="1.6"/><circle cx="300" cy="200" r="2"/>
+          <circle cx="30" cy="250" r="1.6"/><circle cx="150" cy="270" r="2"/><circle cx="260" cy="246" r="1.4"/>
+        </g>
+        <path class="trace" d="M150 0 L150 40 C150 120 156 170 172 218" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".9"/>
+        <g transform="translate(172 222) rotate(-17)">
+          <path d="M-7 -30 L7 -30 L7 -6 Q7 4 0 12 Q-7 4 -7 -6 Z" fill="#ffffff"/>
+        </g>
+        <line x1="196" y1="40" x2="196" y2="234" stroke="#ffffff" stroke-width="1" opacity=".7"/>
+        <line x1="190" y1="40" x2="202" y2="40" stroke="#ffffff" opacity=".7"/>
+        <line x1="190" y1="234" x2="202" y2="234" stroke="#ffffff" opacity=".7"/>
+        <text x="206" y="142" fill="#ffffff" font-family="Archivo, sans-serif" font-size="11" letter-spacing="1.5">DEPTH OF BURIAL</text>
+        <text x="8" y="34" fill="#ffffff" font-family="Archivo, sans-serif" font-size="10" letter-spacing="1.5" opacity=".85">GROUND SURFACE</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- Publications view -->
+<div id="view-publications">
+  <section class="projbar" aria-label="Filter by SERDP project">
+    <div class="wrap">
+      <p class="projbar-h">Browse by SERDP project</p>
+      <div class="projbar-grid" id="projects" role="group" aria-label="SERDP project"></div>
+    </div>
+  </section>
+  <nav class="tools" aria-label="Filter publications">
+    <div class="wrap">
+      <label class="search" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search titles, authors, venues" autocomplete="off" aria-label="Search publications">
+      </label>
+      <div class="group" id="members" role="group" aria-label="Author"><span class="group-label">Author</span></div>
+      <div class="group" id="types" role="group" aria-label="Type"><span class="group-label">Type</span></div>
+      <div class="group" id="years" role="group" aria-label="Year"><span class="group-label">Year</span></div>
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <p class="result-line" id="resultLine" aria-live="polite"></p>
+      <div id="record"></div>
+    </div>
+  </main>
+</div>
+
+<!-- People view -->
+<main id="view-people" hidden>
+  <div class="wrap" id="peopleRoot"></div>
+</main>
+
+<!-- Students view -->
+<main id="view-projects" hidden>
+  <div class="wrap" id="projectsRoot"></div>
+</main>
+
+<main id="view-media" hidden>
+  <div class="wrap" id="mediaRoot"></div>
+</main>
+
+<main id="view-students" hidden>
+  <div class="wrap" id="studentsRoot"></div>
+</main>
+
+<!-- Profile view -->
+<main id="view-profile" hidden>
+  <div class="wrap" id="profileRoot"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Ballistic Studies Group</b> · PI: Prof. Magued Iskander · Department of Civil &amp; Urban Engineering, NYU Tandon</span>
+    <span>Compiled November 2026</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- People ---------- */
+const PEOPLE = {
+  iskander:{
+    name:"Magued Iskander", post:"Ph.D., P.E., F.ASCE", initials:"MI", photo:"img/iskander.jpg", role:["PI · SERDP MR23-3855","Co-PI · SERDP MR19-1277"],
+    pos:"Professor of Civil and Urban Engineering and Senior Director of Strategic Initiatives, NYU Tandon School of Engineering",
+    sum:"Geotechnical engineer who leads the group. Known for transparent soil surrogates, recycled-polymer piling and, with Stephan Bless, the rapid penetration of projectiles into sand and clay.",
+    bio:[
+      "Magued Iskander is Professor of Civil and Urban Engineering and Senior Director of Strategic Initiatives at NYU Tandon, and previously chaired the Department of Civil and Urban Engineering. He is recognized as a leader in two areas of geotechnical research: modeling soil-structure interaction and flow with transparent soil surrogates, and the behavior of piling made from recycled polymers. His other work covers foundations, rapid penetration into granular media, seismic earth pressure, offshore geotechnics and urban geotechnology.",
+      "With ballistics physicist Stephan Bless, he leads the group's SERDP-funded work on predicting how deep munitions bury themselves in soil, including saturated soils under water.",
+      "He started his career in Egypt's air force, supervising the construction of roads, runways and reinforced concrete structures. He has published more than 250 papers, including over 100 refereed journal articles, written 5 books and edited 11, and brought in more than $17 million in research funding as PI or co-PI. He has graduated 16 doctoral and 40 master's students."
+    ],
+    highlights:[
+      "Inaugural ASCE Metropolitan Section Educator of the Year Award, 2025",
+      "National Science Foundation CAREER Award",
+      "45th Martin S. Kapp Memorial Lecture, ASCE Metropolitan Section Geo-Institute, 2020",
+      "NYU Poly Jacobs Excellence in Education Award, 2006 and 2009",
+      "Polytechnic University Distinguished Teacher Award, 2002",
+      "Chi Epsilon James M. Robbins Excellence in Teaching Award, Metropolitan District, 2000",
+      "President, ASCE Metropolitan Section Geotechnical Group, 1997 to 1998",
+      "Vice President, Geo-Institute Deep Foundations Committee, 2003 to 2009",
+      "Created and teaches the ASCE Instrumentation and Monitoring Bootcamp, attended by more than 750 engineers"
+    ],
+    facts:[
+      ["Education","Ph.D., Geotechnical Engineering, University of Texas at Austin, 1995<br>B.S., Civil Engineering, Alexandria University, 1985"],
+      ["Licensure","Professional Engineer in New York, New Jersey and Wisconsin"],
+      ["Book","<i>Rapid Penetration into Granular Media</i> (Elsevier, 2015), with Stephan Bless and Mehdi Omidvar"]
+    ],
+    links:[
+      ["NYU Tandon faculty page","https://engineering.nyu.edu/faculty/magued-iskander"],
+      ["Personal website","https://wp.nyu.edu/iskander/"],
+      ["Rapid Penetration Into Soils","https://wp.nyu.edu/dtra/"],
+      ["Transparent Soil wiki","https://wp.nyu.edu/ts/"],
+      ["Google Scholar","https://scholar.google.com/citations?user=iuuh4EMAAAAJ&hl=en&oi=ao"],
+      ["LinkedIn","https://www.linkedin.com/in/magued-iskander-19901415"],
+      ["ResearchGate","https://www.researchgate.net/profile/Magued-Iskander"]
+    ],
+    media:[
+      {src:"CBS News",date:"Jul 7, 2026",title:"Engineering professor on why columns may have buckled in New York City building",note:"Interview on The Daily Report about buckling columns at a Midtown Manhattan high-rise.",url:"https://engineering.nyu.edu/news/engineering-professor-why-columns-may-have-buckled-new-york-city-building"},
+      {src:"ABC7 New York",date:"Jul 7, 2026",title:"Midtown high-rise's safety record under scrutiny after buckling columns discovered",note:"Explains what could cause a column to buckle during an office-to-apartment conversion.",url:"https://abc7ny.com/post/midtown-east-building-evacuated-high-rise-had-prior-violations-complaints-discovery-buckling-columns/19465786/"},
+      {src:"Reuters",date:"Jul 8, 2026",title:"Midtown Manhattan high-rise stabilized after buckling columns",note:"Quoted on why converting an existing building is more complicated than building new. Syndicated copy.",url:"https://kfgo.com/?p=1326638"},
+      {src:"NYU Tandon in the Media",date:"Jul 2026",title:"Why are the steel beams inside a Manhattan skyscraper buckling?",note:"Comments on the evacuation and possible overload.",url:"https://engineering.nyu.edu/news/why-are-steel-beams-inside-manhattan-skyscraper-buckling"},
+      {src:"Associated Press",date:"",title:"What it's like to go inside New York City's dank, dangerous, bug-filled sewers",note:"Listed in his NYU Tandon media coverage.",url:"https://engineering.nyu.edu/news/what-its-go-inside-new-york-citys-dank-dangerous-bug-filled-sewers"},
+      {src:"CBS News New York",date:"Mar 2025",title:"New York has nearly a dozen bridges in need of risk assessment, NTSB report says",note:"On protecting bridges from vessel collisions, such as fender systems.",url:"https://www.cbsnews.com/newyork/news/ntsb-bridge-list-new-york-new-jersey"},
+      {src:"NYU Tandon News",date:"Jun 17, 2025",title:"Magued Iskander receives inaugural educator's award from the American Society of Civil Engineers",note:"",url:"https://engineering.nyu.edu/news/magued-iskander-receives-inaugural-educators-award-american-society-civil-engineers"},
+      {src:"NYU Tandon News",date:"2025",title:"Senior academic leaders at NYU Tandon earn prestigious honors in their fields",note:"",url:"https://engineering.nyu.edu/news/senior-academic-leaders-nyu-tandon-earn-prestigious-honors-their-fields"},
+      {src:"ASCE Metropolitan Section",date:"Jan 16, 2020",title:"Dr. Magued Iskander speaks at the 45th Martin S. Kapp Memorial Lecture",note:"Lecture: Lessons Learned from Visualizing Soil-Structure Interaction and Flow using Transparent Soils.",url:"https://www.ascemetsection.org/news-events/section-news/g-i-chapter/1466-dr-magued-iskander-speaks-at-the-45th-martin-s-kapp-memorial-lecture-and-16th-annual-meet-and-greet-dinner"},
+      {src:"NYU Tandon News",date:"2020",title:"Geotechnical engineering expert Magued Iskander gets “transparent” in prestigious ASCE lecture",note:"",url:"https://engineering.nyu.edu/news/geotechnical-engineering-expert-magued-iskander-gets-transparent-prestigious-asce-lecture"},
+      {src:"NYU Tandon News",date:"",title:"Leading geotechnical publication features Professor Iskander",note:"About the Pile Driver magazine feature on his 30-year career.",url:"https://engineering.nyu.edu/news/leading-geotechnical-publication-features-professor-iskander"},
+      {src:"Pile Driver magazine (PDCA)",date:"",title:"On Solid Ground",note:"Profile of his career in deep foundations.",url:"https://www.piledrivers.org/blog/?page=282"}
+    ]
+  },
+  omidvar:{
+    name:"Mehdi Omidvar", post:"Ph.D.", initials:"MO", photo:"img/omidvar.jpg", role:["Co-PI · SERDP MR23-3855","Co-PI · SERDP MR19-1277"],
+    pos:"Associate Professor of Civil and Environmental Engineering and Program Director, M.S. in Civil Engineering, Manhattan University",
+    sum:"Leads the Impact and Penetration Laboratory at Manhattan University. His research produced the GeoPoncelet model for penetration into sand.",
+    bio:[
+      "Mehdi Omidvar is Associate Professor of Civil and Environmental Engineering at Manhattan University, where he leads the Impact and Penetration Laboratory. His expertise is in penetration mechanics, the high-strain-rate response of granular media, risk assessment and infrastructure.",
+      "His lab runs high-speed impact experiments on granular media alongside numerical and analytical modeling, and his research led to the GeoPoncelet model for penetration into sand. He has been principal or co-investigator on more than $4 million in externally funded projects, supported by the Department of Defense (SERDP), the U.S. Navy (STTR), the National Science Foundation, the Department of Transportation (UTRC) and USUCGER.",
+      "Before his Ph.D. he spent several years as a geotechnical consultant in Iran, designing earth dams, deep foundations and earth retaining structures, including the Zarem Rood Embankment Dam. He earned his Ph.D. at NYU and joined Manhattan in 2015, and he also gives expert opinions as a private consultant. He is a co-author of <i>Rapid Penetration into Granular Media</i> with Magued Iskander and Stephan Bless."
+    ],
+    highlights:[
+      "Inaugural ARCH Innovation Exchange Faculty Fellow, Manhattan University, 2026",
+      "Program Director, M.S. in Civil Engineering, Manhattan University",
+      "Former board member, ASCE Metropolitan Section Geo-Institute",
+      "Faculty moderator, Manhattan University Deep Foundations Institute Student Chapter",
+      "Committee member, Manhattan University Center for Faculty Development",
+      "Selected as an ISSMGE SYMPG board member representing North America",
+      "USUCGER travel grant, 2012",
+      "DTRA-sponsored fellowship, NYU-Poly, 2010"
+    ],
+    facts:[
+      ["Education","Ph.D., New York University<br>B.Sc. and M.Sc., Mazandaran University, Iran"],
+      ["Lab","Impact and Penetration Laboratory, Manhattan University"],
+      ["Book","<i>Rapid Penetration into Granular Media</i> (Elsevier, 2015), with Magued Iskander and Stephan Bless"]
+    ],
+    links:[
+      ["Manhattan University profile","https://manhattan.edu/directory/mehdi.omidvar"],
+      ["Google Scholar","https://scholar.google.com/citations?user=ozLaRxUAAAAJ&hl=en"],
+      ["NYU Tandon profile","http://engineering.nyu.edu/people/mehdi-omidvar"],
+      ["LinkedIn","https://www.linkedin.com/in/mehdi-omidvar-16659639/"]
+    ],
+    media:[
+      {src:"Manhattan University News",date:"Mar 2026",title:"Manhattan University announces inaugural ARCH Innovation Exchange Faculty Fellows",note:"Named a fellow to build a university-wide Research Collaboration Database.",url:"https://manhattan.edu/news/archive/2026/03/inaugural-arch-innovation-exchange-faculty-fellows"},
+      {src:"CLU-IN webinar (USACE M2S2)",date:"",title:"Underwater UXO: A Look into SERDP and ESTCP's Current Research",note:"Speaker, with Stephan Bless.",url:"https://www.clu-in.org/conf/tio/M2S2-UXO/"},
+      {src:"ASEE PEER",date:"2025",title:"Leveraging AI-generated supplemental videos to enhance undergraduate engineering education",note:"",url:"https://peer.asee.org/leveraging-ai-generated-supplemental-videos-to-enhance-undergraduate-engineering-education"},
+      {src:"ASEE PEER",date:"",title:"Work-in-progress: Advancing construction management education with core data analytics skills",note:"",url:"https://peer.asee.org/work-in-progress-advancing-construction-management-education-with-core-data-analytics-skills.pdf"},
+      {src:"APS March Meeting",date:"2014",title:"Velocity regimes for sphere penetration of granular materials",note:"Talk with Stephan Bless, Ivan Guzman and Magued Iskander.",url:"https://meetings-archive.aps.org/mar/2014/j17/6/"}
+    ]
+  },
+  bless:{
+    name:"Stephan Bless", post:"Sc.D.", initials:"SB", photo:"img/bless-v2.jpg", role:["Co-PI · SERDP MR23-3855","PI · SERDP MR19-1277"],
+    pos:"Research Professor, Civil, Urban, and Environmental Engineering, NYU Tandon School of Engineering",
+    sum:"Impact physicist and Fellow of the American Physical Society. He led the SERDP project that established the GeoPoncelet approach to predicting UXO depth of burial.",
+    bio:[
+      "Stephan Bless is Research Professor in Civil, Urban, and Environmental Engineering at NYU Tandon and an expert in impact physics. He holds a doctorate in Earth and Planetary Sciences from MIT and has published extensively in shock wave physics, the dynamic behavior of materials and impact engineering.",
+      "From 1976 to 1991 he was Chief Scientist at the University of Dayton Research Institute Impact Physics Laboratory. From 1991 to 2012 he was Chief of the Hypervelocity Impact Laboratory at the Institute for Advanced Technology, University of Texas at Austin, an Army University Affiliated Research Center, where he developed novel hypervelocity kinetic energy penetrators.",
+      "He joined NYU in 2012. He led SERDP project MR19-1277, which established the GeoPoncelet approach to predicting the depth of burial of unexploded ordnance."
+    ],
+    highlights:[
+      "Fellow, American Physical Society (Shock Compression of Condensed Matter Topical Group)",
+      "Fellow, International Ballistics Society",
+      "Led SERDP project MR19-1277 (GeoPoncelet approach to UXO depth of burial)",
+      "Head, Hypervelocity Impact Division, Institute for Advanced Technology, UT Austin, 1991 to 2012",
+      "Chief Scientist, University of Dayton Research Institute Impact Physics Laboratory, 1976 to 1991"
+    ],
+    facts:[
+      ["Education","Sc.D., Earth and Planetary Sciences, Massachusetts Institute of Technology"],
+      ["At NYU since","2012"],
+      ["Book","<i>Rapid Penetration into Granular Media</i> (Elsevier, 2015), with Magued Iskander and Mehdi Omidvar"]
+    ],
+    links:[
+      ["NYU Tandon faculty page","https://engineering.nyu.edu/faculty/stephan-bless"],
+      ["ResearchGate","https://www.researchgate.net/profile/Stephan-Bless-2"],
+      ["Academia.edu","https://nyu.academia.edu/stephanbless"],
+      ["ScienceDirect author page","https://www.sciencedirect.com/author/57207504921/stephan-j-bless"]
+    ],
+    media:[
+      {src:"CLU-IN webinar (USACE M2S2)",date:"",title:"Underwater UXO: A Look into SERDP and ESTCP's Current Research",note:"Speaker on the GeoPoncelet approach to UXO depth of burial.",url:"https://www.clu-in.org/conf/tio/M2S2-UXO/"},
+      {src:"APS Shock Compression Conference",date:"Jun 2019",title:"Rate dependence of penetration in sandy soils",note:"Talk with Mehdi Omidvar, Abdelaziz Ads and Magued Iskander, Portland, OR.",url:"https://meetings.aps.org/Meeting/SHOCK19/Session/L5.2"},
+      {src:"APS March Meeting",date:"2014",title:"Velocity regimes for sphere penetration of granular materials",note:"Talk with Mehdi Omidvar, Ivan Guzman and Magued Iskander.",url:"https://meetings-archive.aps.org/mar/2014/j17/6/"}
+    ]
+  }
+};
+/* Order set by the group: Iskander, Bless, Omidvar */
+PEOPLE.chu = {
+    name:"Peter C. Chu", post:"Ph.D.", initials:"PC", photo:"img/chu-v2.jpg", role:["Co-PI · SERDP MR23-3855"],
+    pos:"Distinguished Professor and Chair, Department of Oceanography, Naval Postgraduate School",
+    sum:"Oceanographer who models how munitions travel through water and bury in the seafloor. He brings the water-entry side to the group's SERDP estuary project.",
+    bio:[
+      "Peter C. Chu is Distinguished Professor and Chair of the Department of Oceanography at the Naval Postgraduate School (NPS) in Monterey, California. He earned his Ph.D. in geophysical sciences at the University of Chicago in 1985 and joined NPS in 1986, becoming Professor in 2000 and Distinguished Professor in 2011. He founded the Naval Ocean Analysis and Prediction Laboratory at NPS.",
+      "His research includes 3D mine impact burial prediction and 3D underwater bomb trajectory prediction, along with methods for ocean analysis and prediction. His SERDP project MR19-1073 produced the water-entry model that, together with the group's sediment-penetration model from MR19-1277, forms the basis of SERDP project MR23-3855 on depth of burial in estuary environments.",
+      "He has published 3 books and more than 188 refereed journal papers, and has supervised more than 80 students at NPS."
+    ],
+    highlights:[
+      "Denny Medal, Institute of Marine Engineering, Science and Technology, 2018",
+      "Fidelity Award, International Li\u00e8ge Colloquium on Ocean Dynamics, 2018",
+      "Chair, UNESCO/IOC Global Temperature-Salinity Profile Program (GTSPP), selected 2018",
+      "Fellow, American Meteorological Society",
+      "Distinguished Professor, Naval Postgraduate School, 2011",
+      "Co-Chief Editor, Journal of Atmospheric and Oceanic Technology, 2009 to 2015",
+      "Principal Investigator on projects for ONR, NAVO, NASA, NOAA, SPAWAR and SERDP"
+    ],
+    facts:[
+      ["Education","Ph.D., Geophysical Sciences, University of Chicago, 1985"],
+      ["Lab","Naval Ocean Analysis and Prediction Laboratory, NPS"],
+      ["SERDP","Co-PI, MR23-3855<br>Water-entry model, MR19-1073"]
+    ],
+    links:[
+      ["NPS faculty profile","https://nps.edu/faculty-profiles/-/cv/pcchu"],
+      ["Personal website","https://faculty.nps.edu/pcchu/"],
+      ["SERDP project (CESE6D)","https://serdp-estcp.mil/projects/details/c3647185-a430-4096-8e01-a591fa5cb368"],
+      ["MR23-3855 overview (PDF)","https://faculty.nps.edu/pcchu/research/uxo-depth-burial.pdf"]
+    ],
+    media:[
+      {src:"NOAA Science Seminar",date:"Dec 6, 2024",title:"Why we can approximate spheroidal geopotential surfaces as spherical but can't approximate true geopotential surfaces as spheroidal",note:"Invited online seminar hosted by NCEP/EMC.",url:"https://www.star.nesdis.noaa.gov/star/NOAAScienceSeminars_2024.php"},
+      {src:"NPS Alumni Association & Foundation",date:"2020",title:"Introducing our 2020 seed projects",note:"Lead researcher on a seed-funded database project for undersea warfare.",url:"https://www.npsfoundation.org/news-articles-and-press-releases/introducing-our-2020-seed-projects"},
+      {src:"NPS News",date:"Oct 16, 2018",title:"Oceanography professor elected chair of UNESCO's ocean science commission",note:"On his selection as chair of the Global Temperature-Salinity Profile Program.",url:"https://nps.edu/-/oceanography-professor-elected-chair-of-unesco-s-ocean-science-commission"}
+    ]
+};
+/* Order set by the group: Iskander, Bless, Omidvar, Chu */
+const PEOPLE_ORDER = ["iskander","bless","omidvar","chu"];
+
+/* ---------- Media: shared stories, merged with each PI's list ---------- */
+const MEDIA_EXTRA = [
+  {src:"LinkedIn · NYU Tandon School of Engineering",date:"May 28, 2026",title:"LaGuardia Airport runway reopens after sinkhole caused 2-day closure",note:"NYU Tandon highlights Boules N. Morkos's CBS News New York interview on the LaGuardia sinkhole.",url:"https://www.linkedin.com/posts/laguardia-airport-runway-reopens-after-sinkhole-share-7465813231970742272-MQnh/",who:["Boules N. Morkos"]},
+  {src:"LinkedIn · Boules N. Morkos",date:"May 23, 2026",title:"Speaking with CBS New York about the LaGuardia Airport sinkhole",note:"On explaining the geotechnical mechanisms behind the ground failure, and why drainage, inspection and subsurface investigation matter.",url:"https://www.linkedin.com/posts/boules-morkos_geotechnicalengineering-civilengineering-ugcPost-7464079841685024768-XVmW/",who:["Boules N. Morkos"]},
+  {src:"LinkedIn · Erika Finan, ASCE Met Section Geo-Institute",date:"Jun 30, 2025",title:"Congratulations to our three ASCE Metropolitan Section Geo-Institute scholarship winners",note:"Names Boules N. Morkos of NYU Tandon, Nicole Genova of Manhattan University, and the third 2024-2025 recipient.",url:"https://www.linkedin.com/posts/erika-finan-p-e-wedg-7311bbb2_congratulations-to-our-three-asce-metropolitan-activity-7345398194748448768-lhgx",who:["Boules N. Morkos"]},
+  {src:"CBS News New York",date:"May 2026",title:"LaGuardia Airport runway reopens after sinkhole caused 2-day closure",note:"Explains how LaGuardia's landfill foundation may have contributed to the Memorial Day weekend sinkhole, and why one sinkhole can mean more nearby.",url:"https://www.cbsnews.com/newyork/news/laguardia-airport-sinkhole-memorial-day-weekend/",who:["Boules N. Morkos"]},
+  {src:"ASCE Metropolitan Section",date:"May 16, 2025",title:"49th Annual Metropolitan Section Geotechnical Seminar",note:"Recognizes the three 2024-2025 Geo-Institute graduate scholarship recipients, including Boules Morkos.",url:"https://www.ascemetsection.org/news-events/section-news/g-i-chapter/1929-49th-annual-metropolitan-section-geotechnical-seminar",who:["Boules N. Morkos"]},
+  {src:"ASCE Metropolitan Section",date:"2025",title:"Geo-Institute Scholarships: 2024-2025 recipients",note:"Lists Nicole Genova (Manhattan University), Boules Morkos (NYU) and Muhammad B. Rashid (The Cooper Union).",url:"https://www.ascemetsection.org/tech-groups/geotechnical/geo-institute-scholarships",who:["Boules N. Morkos"]},
+  {src:"LinkedIn",date:"2025",title:"Honored to have received The Moles' 2025 Arturo Ressi Scholarship",note:"Post on receiving the scholarship at The Moles Ceremony and Dinner.",url:"https://www.linkedin.com/in/boules-morkos/recent-activity/all/",who:["Boules N. Morkos"]},
+  {src:"Instagram · NYU Tandon CUE",date:"Jun 13, 2025",title:"Congratulations to Ph.D. student Boules N. Morkos on the 2025 Arturo Ressi Award, supported by The Moles",note:"Department post highlighting his computational geomechanics research with Prof. Iskander.",url:"https://www.instagram.com/p/DK79-IKzH3c/",who:["Boules N. Morkos"]},
+  {key:"nyu-awards-morkos",src:"NYU Tandon Civil and Urban Engineering",date:"2025",title:"Arturo Ressi Scholarship, The Moles (2025)",note:"Listed on the department's student awards page.",url:"https://engineering.nyu.edu/academics/departments/civil-and-urban-engineering/students/student-awards",who:["Boules N. Morkos"]},
+  {key:"nyu-awards-mercurio",src:"NYU Tandon Civil and Urban Engineering",date:"2020",title:"ASCE Geo-Institute Metropolitan Section Scholarship (2020)",note:"Listed on the department's student awards page.",url:"https://engineering.nyu.edu/academics/departments/civil-and-urban-engineering/students/student-awards",who:["Sophia R. Mercurio"]},
+  {src:"Deep Foundations Institute",date:"Jan 7, 2022",title:"DFI Educational Trust awards Stanley Merjan and George J. Tamaro civil engineering scholarships",note:"Joseph Dinotte among five Manhattan College seniors awarded Tamaro scholarships.",url:"https://dfi.org/news/dfi-educational-trust-awards-stanley-merjan-and-george-j-tamaro-civil-engineering-scholarships-2/",who:["Joseph Dinotte"]},
+  {src:"SERDP & ESTCP News",date:"Jan 28, 2026",title:"Where physics meets soil: The collaboration tackling the UXO depth prediction challenge",note:"Feature on the Bless and Iskander collaboration, the GeoPoncelet model and the move to underwater sites.",url:"https://serdp-estcp.mil/newsitems/details/173e040e-c906-42f1-9a7e-2358bd00675c",who:["Magued Iskander","Stephan Bless","Mehdi Omidvar"]},
+  {src:"CLU-IN webinar (USACE M2S2)",date:"Aug 15, 2024",title:"Underwater UXO: A Look into SERDP and ESTCP's Current Research",note:"Webinar on the GeoPoncelet approach to UXO depth of burial.",url:"https://www.clu-in.org/conf/tio/M2S2-UXO/",who:["Magued Iskander","Stephan Bless","Mehdi Omidvar"]},
+  {src:"Manhattan College News",date:"2021",title:"Engineers working on Department of Defense project to analyze former test sites",note:"Students and recent graduates working with Omidvar on predicting where unexploded munitions are buried.",url:"https://manhattan.edu/news/archive/2021/10/engineers-working-on-department-of-defense-project.php",who:["Mehdi Omidvar","Brian Kenneally","Dylan Grace","Rachel White"]},
+  {src:"SERDP & ESTCP News",date:"Jul 29, 2020",title:"Earth penetration and detecting unexploded ordnance",note:"On the NYU, Manhattan College and Southwest Research Institute partnership behind SERDP project MR19-1277.",url:"https://serdp-estcp.mil/newsitems/details/a3915e19-e7c1-422d-a87d-52b124d53ed0",who:["Magued Iskander","Stephan Bless","Mehdi Omidvar"]}
+];
+const MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function mediaTime(d){
+  if(!d) return 0;
+  const y = (d.match(/(19|20)\d\d/) || [0])[0];
+  const mo = MONTHS[(d.slice(0,3) || "").toLowerCase()];
+  const day = (d.match(/\b(\d{1,2}),/) || [0,1])[1];
+  return new Date(+y, mo === undefined ? 0 : mo, mo === undefined ? 1 : +day).getTime();
+}
+function buildMedia(){
+  const map = new Map();
+  const add = (m, names) => {
+    const key = m.key || m.url.replace(/\/$/,"").toLowerCase();
+    const cur = map.get(key) || {...m, who:new Set()};
+    if(!cur.date && m.date) cur.date = m.date;
+    names.forEach(n => cur.who.add(n));
+    map.set(key, cur);
+  };
+  PEOPLE_ORDER.forEach(k => PEOPLE[k].media.forEach(m => add(m, [PEOPLE[k].name])));
+  MEDIA_EXTRA.forEach(m => add(m, m.who));
+  return [...map.values()].sort((a,b) => mediaTime(b.date) - mediaTime(a.date));
+}
+const ALL_MEDIA = buildMedia();
+
+/* ---------- SERDP projects ---------- */
+const PROJECTS = [
+  {num:"MR23-3855", status:"Ongoing · anticipated completion 2027",
+   title:"Depth of Burial of UXO in Estuary Environments",
+   lead:"Magued Iskander, New York University",
+   team:"Magued Iskander (PI) with co-PIs Stephan Bless, Mehdi Omidvar and Peter Chu",
+   partners:"Manhattan College and the Naval Postgraduate School",
+   sum:"Develops UnUxOIMPACT, a model that predicts how deeply munitions bury in saturated sediment under shallow water (less than 35 m), from angled water entry through to final embedment in the seabed. It combines the water-entry model from MR19-1073 with the sediment-penetration model from MR19-1277 and will be built into the Underwater Munitions Expert System (UnMES).",
+   url:"https://serdp-estcp.mil/projects/details/68fa15a8-c164-4e81-9df9-2f4c1de7a4ad/depth-of-burial-of-uxo-in-estuary-environments"},
+  {num:"MR19-1277", status:"Completed 2024",
+   title:"Robust Prediction of Ordnance Depth of Burial in Soils Using Field Calibrated Phenomenological Model & Probabilistic Simulations",
+   lead:"Stephan Bless, New York University",
+   team:"Stephan Bless (PI) with co-PIs Magued Iskander and Mehdi Omidvar",
+   partners:"Manhattan College and Southwest Research Institute",
+   sum:"Combined laboratory ballistic tests, cone penetrometer testing and finite element simulations to build the GeoPoncelet equations, which relate penetration resistance to CPT measurements. Used in a stochastic analysis, they give a site-specific, probabilistic prediction of UXO depth of burial from commercial geotechnical data.",
+   url:"https://serdp-estcp.mil/projects/details/f6bbb585-3880-4d68-b505-910b2bc8ef48"}
+];
+
+/* ---------- Students ----------
+   Within each group, full names are ordered by first name. */
+const STUDENTS = [
+  {group:"Current students", note:"Doctoral and graduate researchers", people:[
+    {name:"Boules N. Morkos", initials:"BM", photo:"img/morkos.jpg", deg:"Ph.D. candidate", inst:"NYU Tandon", year:"Expected May 2027",
+     topic:"Probabilistic analysis and large deformation finite element (Abaqus/Explicit) simulation of high-speed penetration into clay and sand, accounting for uncertainty in soil properties. Contributed to the 3PT Projectile Penetration Prediction Tool for CPT-based depth of burial estimates.",
+     prior:"M.S., Structural Engineering, Cairo University (2021) · B.S., Civil Engineering, The British University in Egypt (2017)",
+     now:"Adjunct Instructor, Engineering Materials Laboratory, NYU Tandon",
+     awards:["Arturo Ressi Scholarship, The Moles (2025)","ASCE Metropolitan Section Geo-Institute Scholarship (2024/2025)","NYU Future Leaders Ph.D. Fellowship (2021 to 2023)"],
+     links:[["LinkedIn","https://www.linkedin.com/in/boules-morkos"],["ORCID","https://orcid.org/0009-0005-4033-4501"],["ResearchGate","https://www.researchgate.net/profile/Boules-Morkos"]],
+     filter:"Morkos"},
+    {name:"Joseph Dinotte", initials:"JD", deg:"Graduate researcher", inst:"NYU Tandon and Manhattan University", year:"",
+     topic:"High-speed penetration of sand measured with photonic Doppler velocimetry, CPT-informed GeoPoncelet models, layered sand and projectile instability.",
+     awards:["George J. Tamaro Manhattan College Civil Engineering Scholarship, DFI Educational Trust (2021)"],
+     filter:"Dinotte"},
+    {name:"Umar Zada", initials:"UZ", deg:"Ph.D. student", inst:"NYU Abu Dhabi", year:""}
+  ]},
+  {group:"Ph.D. alumni", note:"Doctoral graduates", people:[
+    {name:"Abdelaziz Ads", initials:"AA", deg:"Ph.D.", inst:"NYU Tandon", year:"",
+     topic:"Projectile and torpedo anchor penetration into transparent clay surrogates, and high strain rate behavior of clay.",
+     now:"Structural Engineering Department, Tanta University, Egypt, and Post-Doctoral Research Associate, NYU Tandon", filter:"Ads"},
+    {name:"Eduardo Suescun-Florez", initials:"ES", deg:"Ph.D.", inst:"New York University", year:"2015",
+     thesis:"A Study of Strain Rate Effects on the Mechanical Behavior of Sand"},
+    {name:"Ivan L. Guzman", initials:"IG", deg:"Ph.D.", inst:"Polytechnic Institute of NYU", year:"2014",
+     thesis:"Development of a Transparent Soil for Simulating Projectile Penetration Into Granular Materials"},
+    {name:"Mehdi Omidvar", initials:"MO", deg:"Ph.D.", inst:"NYU Polytechnic School of Engineering", year:"2015",
+     thesis:"Phenomenological Investigation of Rapid Projectile Penetration in Granular Media",
+     now:"Associate Professor, Manhattan University, and co-PI of the group", profile:"omidvar"},
+    {name:"Nikolaos (Nick) Machairas", initials:"NM", deg:"Ph.D.", inst:"NYU Polytechnic School of Engineering", year:"2018",
+     topic:"Doctorate in geotechnical engineering. Contributed to tests on the strain rate dependency of sand under uniaxial loading.",
+     filter:"Machairas"},
+    {name:"Sina Kashuk", initials:"SK", deg:"Ph.D.", inst:"NYU Polytechnic School of Engineering", year:"",
+     topic:"Doctorate in civil engineering. Co-developed the strain energy density method for predicting the compressive response of granular media across strain rates.",
+     now:"Co-founder and CEO, Fused", filter:"Kashuk"},
+    {name:"Sophia R. Mercurio", initials:"SM", deg:"Ph.D.", inst:"NYU Tandon", year:"",
+     topic:"Rapid penetration of cohesive soils, frequency-shifted photonic Doppler velocimetry and calibration of the GeoPoncelet model for clay.",
+     awards:["ASCE Geo-Institute Metropolitan Section Scholarship (2020)"],
+     links:[["ORCID","https://orcid.org/0009-0005-8435-1362"]],
+     filter:"Mercurio"},
+    {name:"Zhibo (Chris) Chen", initials:"ZC", deg:"Ph.D.", inst:"New York University", year:"2016",
+     thesis:"Advanced Imaging Techniques for Soil-Structure Interaction Problems",
+     topic:"Includes modeling of projectile penetration into transparent sand."}
+  ]},
+  {group:"M.S. and graduate researchers", note:"Master's and graduate contributors", people:[
+    {name:"Brian Kenneally", initials:"BK", deg:"M.S.", inst:"Manhattan College", year:"2021",
+     topic:"Velocity-dependent drag and bearing stress in sand penetration."},
+    {name:"Dylan Grace", initials:"DG", deg:"M.S.", inst:"Manhattan College", year:"2021",
+     topic:"Built the vertical ballistics range and its photonic Doppler velocimetry instrumentation, and ran the experimental campaign."},
+    {name:"Louis Giacomo", initials:"LG", deg:"Graduate researcher", inst:"Manhattan University", year:"",
+     topic:"Vertical compressed-gas projectile launcher, penetration of dry and partially saturated sand, and projectile instability."},
+    {name:"Mohammed Baamer", initials:"MB", deg:"M.S. student", inst:"NYU Polytechnic School of Engineering", year:"2015",
+     topic:"Strain rate dependency of sand under uniaxial monotonic loading.", filter:"Baamer"},
+    {name:"Muhammad A. Baksh", initials:"MB", deg:"Graduate student", inst:"Manhattan College", year:"2018",
+     topic:"Hydrocode modeling of torpedo anchor installation in soils.", filter:"Baksh"},
+    {name:"Rachel White", initials:"RW", deg:"M.S.", inst:"Manhattan College", year:"2021",
+     thesis:"Large deformation explicit finite element simulations of high strain rate loading and rapid penetration of clay"},
+    {name:"Stanislav Roslyakov", initials:"SR", deg:"Graduate student", inst:"NYU Polytechnic School of Engineering", year:"",
+     topic:"Instrumentation design. Co-designed the laboratory pneumatic gun used for soil ballistics tests.", filter:"Roslyakov"}
+  ]},
+  {group:"Visiting researchers and contributors", note:"Co-authors from partner institutions and other contributors", people:[
+    {name:"A. Cave", initials:"AC", deg:"Researcher", inst:"NYU Polytechnic School of Engineering", year:"",
+     topic:"Lead author of the design and performance study of the laboratory pneumatic gun for soil ballistics.", filter:"Cave"},
+    {name:"Changguang Qi", initials:"CQ", deg:"Visiting researcher", inst:"NYU Polytechnic School of Engineering and Ningbo University, China", year:"",
+     topic:"Terminal depth of penetration of spherical projectiles in transparent granular media.", filter:"Qi"},
+    {name:"Jeanne Doreau Malioche", initials:"JD", deg:"Visiting researcher", inst:"École Nationale des Travaux Publics de l'État (ENTPE), France", year:"",
+     topic:"Phenomenology of rapid penetration into granular soils and visualization of penetration kinematics in transparent soils.", filter:"Doreau\u00a0Malioche"}
+  ]}
+];
+
+/* ---------- Publications ---------- */
+/* Group members shown in bold in author lists */
+const TEAM = ["Ads","Dinotte","Mercurio","Morkos","Zada"];
+/* PDFs live in the group's Google Drive folder. Set drive:"<file link>" on a paper to open its own file. */
+const DRIVE_FOLDER = "https://drive.google.com/drive/folders/1xtxST0NAUnvItNTlofVVmV0kzXaI1OAS";
+const TYPES = {j:"Journal", c:"Conference", b:"Chapter", p:"Talk", o:"Other"};
+
+const PUBS = [
+ {y:2026,t:"c",a:["B.N. Morkos","M. Omidvar","S. Bless","M. Iskander"],ti:"Influence of geometry and mass distribution on penetrator stability in FEM simulations of rapid penetration in clay",v:"Geo-Congress 2026, ASCE, pp. 168–179",doi:"10.1061/9780784486719.017",f:"2026-morkos-penetrator-stability-geo-congress",drive:"https://drive.google.com/file/d/12Gg1ySnADJ9DJUvj7ZkYmtVz8Jsni3bU/view"},
+ {y:2026,t:"c",a:["J. Dinotte","M. Omidvar","S. Bless","M. Iskander"],ti:"The GeoPoncelet model for rapid penetration in soils",v:"Geo-Congress 2026, ASCE"},
+ {y:2026,t:"j",a:["J. Dinotte","A. Ads","M. Omidvar","S. Bless","M. Iskander"],ti:"Rheology of compacted kaolin clay under rapid loading",v:"Acta Geotechnica, 21, 6951–6967",doi:"10.1007/s11440-026-03168-2",f:"2026-dinotte-kaolin-rheology-acta",drive:"https://drive.google.com/file/d/1PprQy4pVw41zMAcqw5NPE1sj1IekYse_/view"},
+ {y:2026,t:"j",a:["J. Dinotte","L. Giacomo","M. Omidvar","S. Bless","M. Iskander"],ti:"Projectile instability during rapid sand penetration and implications for depth of burial predictions",v:"International Journal of Impact Engineering, 209, 105511",doi:"10.1016/j.ijimpeng.2025.105511",f:"2026-dinotte-instability-ijie",drive:"https://drive.google.com/file/d/1FWy-z3Mzg-MoCKQ7epUcYPGYrg5kyEHn/view"},
+ {y:2026,t:"o",a:["B.N. Morkos", "M. Omidvar", "S. Bless", "M. Iskander"],ti:"Numerical simulation of high velocity penetration dynamics in cohesive soils: Supplemental material",v:"Figshare",f:"2026-morkos-cohesive-penetration-supplement",drive:"https://drive.google.com/file/d/1-wswMJzbX1FoQVa4iF0JInuh50p5p3aV/view"},
+ {y:2025,t:"j",a:["B.N. Morkos","R. White","M. Omidvar","M. Iskander"],ti:"Calibration of empirical penetration models using large deformation explicit finite element simulations of rapid penetration in clay",v:"Defence Technology, 50, 20–35",doi:"10.1016/j.dt.2025.03.021",f:"2025-morkos-defence-technology",drive:"https://drive.google.com/file/d/1hte4FnRLKxtVkCEUcD-frQlcIToviJ14/view"},
+ {y:2025,t:"j",a:["B.N. Morkos","M. Iskander","M. Omidvar"],ti:"From battlefield to building site: Probabilistic analysis of UXO penetration depth for infrastructure resilience",v:"Applied Sciences, 15(6), 3259",doi:"10.3390/app15063259",f:"2025-morkos-applied-sciences",drive:"https://drive.google.com/file/d/1aCJnts48W6QjJOT0iLtM5_Fvq9qiuzIA/view"},
+ {y:2025,t:"j",a:["J. Dinotte","M. Omidvar","S. Bless","M. Iskander"],ti:"CPT-informed model for rapid penetration into sand",v:"Canadian Geotechnical Journal, 62, 1–14",doi:"10.1139/cgj-2024-0581",f:"2025-dinotte-cpt-informed-cgj",drive:"https://drive.google.com/file/d/17NKEuPrk9gzV0k1exNqIFmVPo73ojlMU/view",fl:"Manuscript"},
+ {y:2025,t:"j",a:["M. Omidvar","J. Dinotte","L. Giacomo","S. Bless","M. Iskander"],ti:"Prediction of high-speed penetration in layered sand using cone penetration tests",v:"Journal of Geotechnical and Geoenvironmental Engineering, 151(1), 04024148",doi:"10.1061/JGGEFK.GTENG-12760",f:"2025-omidvar-layered-sand-jgge",drive:"https://drive.google.com/file/d/1KFJWwXGQ0FVUOz0o5SNHv6k2USUHAqa5/view"},
+ {y:2025,t:"j",a:["S.R. Mercurio","M. Iskander","M. Omidvar","S. Bless"],ti:"Calibration of the GeoPoncelet penetration model for conical rod projectiles in cohesive soils",v:"Journal of Geotechnical and Geoenvironmental Engineering, 151(7), 04025064",doi:"10.1061/JGGEFK.GTENG-13286",f:"2025-mercurio-geoponcelet-jgge",drive:"https://drive.google.com/file/d/1ABu90dnfzcgyPzUDpfuF-cVHg0qBHsmZ/view"},
+ {y:2025,t:"j",a:["S.R. Mercurio","M. Iskander","S. Bless","M. Omidvar"],ti:"Deceleration of projectiles in sand",v:"Acta Geotechnica, 20, 519–541",doi:"10.1007/s11440-024-02408-7",f:"2025-mercurio-deceleration-acta",drive:"https://drive.google.com/file/d/1sWh0WXvVZ98YE-kX4VQCh9P_VjGfxafd/view"},
+ {y:2025,t:"j",a:["A. Ads","J. Dinotte","M. Omidvar","S. Bless","M. Iskander"],ti:"Influence of high-strain rate on the shear strength of normally consolidated kaolin clay",v:"Acta Geotechnica, 20, 4183–4197",doi:"10.1007/s11440-025-02633-8",f:"2025-ads-kaolin-strain-rate-acta",drive:"https://drive.google.com/file/d/1RSRzVDVRq2oDppHL6u8rKXgLr78OwOj8/view"},
+ {y:2025,t:"j",a:["J.T. Dinotte","M. Iskander","A. Ads","S. Bless","M. Omidvar"],ti:"Use of hydraulic systems for high-rate compression testing",v:"Experimental Techniques, 50, 341–348",doi:"10.1007/s40799-025-00802-8",f:"2025-dinotte-hydraulic-exp-tech",drive:"https://drive.google.com/file/d/1aborS0nmbI0dU9B7wTX70hxHFu_eszXi/view"},
+ {y:2024,t:"j",a:["M. Omidvar","J. Dinotte","L. Giacomo","S. Bless","M. Iskander"],ti:"Photon Doppler velocimetry for resolving vertical penetration into sand targets",v:"International Journal of Impact Engineering, 185, 104827",f:"2024-omidvar-pdv-ijie",drive:"https://drive.google.com/file/d/1kZcHDbT_xCAdQ1T52azH9pN1efG6y-Z8/view"},
+ {y:2024,t:"j",a:["M. Omidvar","J. Dinotte","L. Giacomo","S. Bless","M. Iskander"],ti:"Dynamics of sand response to rapid penetration by rigid projectiles",v:"Granular Matter, 26, 73",doi:"10.1007/s10035-024-01440-4",f:"2024-omidvar-sand-response-granular-matter",drive:"https://drive.google.com/file/d/1Ztpe1i0JS-NlgOFnR8Zr8IE7drpAvu5a/view"},
+ {y:2024,t:"j",a:["S. Mercurio","D. Grace","S. Bless","M. Iskander","M. Omidvar"],ti:"Frequency-shifted photonic Doppler velocimetry (PDV) for measuring deceleration of projectiles in soils",v:"Acta Geotechnica, 19, 2467–2485",doi:"10.1007/s11440-024-02252-9",f:"2024-mercurio-fs-pdv-acta",drive:"https://drive.google.com/file/d/1Gn4UzZ82wwlt6jo47oUDQx6qAI-MKZXj/view"},
+ {y:2024,t:"j",a:["A. Ads","M. Iskander","S. Bless","M. Omidvar"],ti:"Effect of fin width on torpedo anchor penetration and pullout using model tests with transparent soils",v:"Ocean Engineering, 298, 117247",f:"2024-ads-fin-width-ocean-eng",drive:"https://drive.google.com/file/d/1F69I_d9VKq9EuFGtrWTOq-gtAuuE8xDg/view"},
+ {y:2024,t:"j",a:["L. Giacomo","D. Grace","M. Omidvar","S. Bless","M. Iskander"],ti:"Vertical projectile launcher for study of rapid penetration into soil targets",v:"Experimental Techniques, 48, 1077–1092",doi:"10.1007/s40799-024-00732-x",f:"2024-giacomo-vertical-launcher-exp-tech",drive:"https://drive.google.com/file/d/1HtR2KzjFAkRgGcWj5UEgZiK_lcK76SET/view"},
+ {y:2024,t:"c",a:["B.N. Morkos","R. White","M. Omidvar","M. Iskander","S. Bless"],ti:"Numerical simulation of high-speed penetration of munitions in clay",v:"Geo-Congress 2024, GSP 352, ASCE, pp. 82–91",doi:"10.1061/9780784485347.009",f:"2024-morkos-munitions-clay-gsp",drive:"https://drive.google.com/file/d/1uRQqX3TDBuNM6czdvJVAq8YD5x3KGGux/view"},
+ {y:2024,t:"c",a:["A. Ads","M. Iskander","S. Bless","M. Omidvar"],ti:"High strain rate effects on a clayey sand mixture",v:"Geo-Congress 2024, GSP 349, ASCE, pp. 192–201",doi:"10.1061/9780784485316.021",f:"2024-ads-clayey-sand-gsp",drive:"https://drive.google.com/file/d/1RtCJUNGtJY2u7GMq70UbJYK9AUhoZFOR/view"},
+ {y:2024,t:"c",a:["L. Giacomo","J. Dinotte","M. Omidvar","S. Bless","M. Iskander"],ti:"An investigation of projectile instability during ballistic penetration into sandy soils",v:"SEM 2024 Annual Conference and Exposition"},
+ {y:2024,t:"c",a:["J. Dinotte","M. Omidvar","S. Bless","M. Iskander"],ti:"High-speed ordnance penetration into stratified sandy soils",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2024, pp. 47–54",f:"2024-dinotte-stratified-sem",drive:"https://drive.google.com/file/d/15Vkw7UIxPNLM-lrUm-Vp7_vuBkt0LP4x/view"},
+ {y:2024,t:"o",a:["P.C. Chu", "C. Fan"],ti:"General Poncelet penetration formula for nonconstant projected projectile area",v:"SSRN preprint 5041666",url:"https://ssrn.com/abstract=5041666",f:"2024-chu-general-poncelet-preprint",drive:"https://drive.google.com/file/d/1g1w6xUnNefK23OY39AtscyQ3tWHCNXYT/view"},
+ {y:2023,t:"c",a:["S.R. Mercurio","S. Bless","A. Ads","M. Omidvar","M. Iskander"],ti:"Rate dependence of penetration resistance in a cohesive soil",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2023, pp. 23–31",doi:"10.1007/978-3-031-50646-8_4",f:"2023-mercurio-rate-dependence-sem",drive:"https://drive.google.com/file/d/1biFoxb9hDN9C-2NKbL1Y-kndPAGuPkWT/view"},
+ {y:2023,t:"c",a:["J. Dinotte","L. Giacomo","S. Bless","M. Iskander","M. Omidvar"],ti:"Nose shape effects from projectile impact and deep penetration in dry sand",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2023, pp. 49–59",f:"2023-dinotte-nose-shape-sem",drive:"https://drive.google.com/file/d/1JbZ8ZdT1sTb79sTyux_rdiPLub1Zca2Q/view"},
+ {y:2023,t:"c",a:["S. Mercurio","D. Grace","S. Bless","M. Iskander","M. Omidvar"],ti:"Heterodyne photonic Doppler velocimetry (PDV) for measuring deceleration of projectiles in soils",v:"SEM 2023 Annual Conference and Exposition"},
+ {y:2023,t:"j",a:["A. Ads","S. Bless","M. Iskander"],ti:"Shape effects on penetration of dynamically installed anchors in a transparent marine clay surrogate",v:"Acta Geotechnica, 18, 3043–3059",doi:"10.1007/s11440-022-01750-y",f:"2023-ads-anchor-shape-acta",drive:"https://drive.google.com/file/d/1shw20ein4hU3TVVeY5ucXrdeIivc6iY6/view"},
+ {y:2023,t:"j",a:["A. Ads","M. Iskander","G. Pippin"],ti:"Lessons in geomechanics of deep foundations from nature",v:"Acta Geotechnica"},
+ {y:2023,t:"j",a:["A. Ads","M.D. Islam","M. Iskander"],ti:"Longitudinal settlements during tunneling in soft clay, using transparent soil models",v:"Tunnelling and Underground Space Technology, 136, 105042"},
+ {y:2023,t:"j",a:["A. Donas", "I. Famelis", "P.C. Chu", "G. Galanis"],ti:"Optimization of the Navy's three-dimensional mine impact burial prediction simulation model, Impact35, using high-order numerical methods",v:"Journal of Defense Modeling and Simulation, 20(2), 197–212",doi:"10.1177/15485129211028661",f:"2023-donas-impact35-optimization-jdms",drive:"https://drive.google.com/file/d/1ucMwDEqbJR11eViTrNNp2eESRCHlthW3/view"},
+ {y:2022,t:"j",a:["G. Xu","M. Iskander","A. Ads","H. Jing"],ti:"Visualizing the effect of excavation rate on rock deformation and fracturing of tunnels using a transparent soft rock surrogate",v:"Acta Geotechnica, 17(5)"},
+ {y:2022,t:"c",a:["S. Bless","S.R. Mercurio","M. Iskander","J. Mathis"],ti:"Measurement of cone-cylinder deceleration in sand",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2022, pp. 29–37",f:"2022-bless-cone-cylinder-sem",drive:"https://drive.google.com/file/d/164tK8gbjMX51C8tYzEyNNHqqYGm6Ciuz/view"},
+ {y:2022,t:"c",a:["D. Grace","S. Mercurio","M. Omidvar","S. Bless","M. Iskander"],ti:"A vertical ballistics range with photon Doppler velocimeter instrumentation for projectile penetration testing in soils",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2022, pp. 93–100",f:"2022-grace-vertical-range-sem",drive:"https://drive.google.com/file/d/1s-JBBE4ovx7E1AsHqwIkI1LEyBto8DK_/view"},
+ {y:2022,t:"c",a:["R. White","M. Omidvar","A. Ads","S. Bless","M. Iskander"],ti:"Large deformation explicit finite element simulations of drop tower experiments on clay",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2022, pp. 101–108",doi:"10.1007/978-3-031-17453-7_15",f:"2022-white-drop-tower-sem",drive:"https://drive.google.com/file/d/1Km3Pp105bTPRFjYYjyDJkN6m6kZHbdPz/view"},
+ {y:2022,t:"j",a:["P.C. Chu", "C. Fan", "J. Calantoni", "A. Sheremet"],ti:"Prediction of mobility and burial of objects on sandy seafloor",v:"IEEE Journal of Oceanic Engineering, 47(1), 111–125",doi:"10.1109/JOE.2021.3098391",f:"2022-chu-seafloor-mobility-burial-joe",drive:"https://drive.google.com/file/d/15hKVlzYHa_LY84QIXZyM3dH-6btBPLvZ/view"},
+ {y:2021,t:"j",a:["I.L. Guzman","M. Iskander","S. Bless"],ti:"Visualization of impact cratering in granular media using quarter space penetration tests",v:"Granular Matter, 23, 63",doi:"10.1007/s10035-021-01131-4",f:"2021-guzman-cratering-granular-matter",drive:"https://drive.google.com/file/d/18Eiti9uLEHbQT1EeORNKCxXY8A7yU3q5/view"},
+ {y:2021,t:"j",a:["A. Ads","M.D. Islam","M. Iskander"],ti:"Effect of face losses and overburden pressure ratio on tunnelling induced settlements in soft clay, using transparent soil models",v:"Geotechnical and Geological Engineering"},
+ {y:2021,t:"c",a:["P. Poudel","A. Ads","M. Iskander"],ti:"Soil-structure interaction of under-reamed piles",v:"IFCEE 2021, GSP 323, ASCE, pp. 330–339"},
+ {y:2021,t:"c",a:["G. Pippin","A. Ads","M. Iskander"],ti:"Learning foundation engineering from nature",v:"IFCEE 2021, GSP 323, ASCE, pp. 282–292"},
+ {y:2021,t:"j",a:["P.C. Chu", "V.S. Pessanha", "C. Fan", "J. Calantoni"],ti:"Coupled Delft3D-object model to predict mobility of munition on sandy seafloor",v:"Fluids, 6(9), 330",doi:"10.3390/fluids6090330",f:"2021-chu-delft3d-munition-mobility-fluids",drive:"https://drive.google.com/file/d/1zD_hrzLdsDzu29kZLcX-yVwvMvB7NhHY/view"},
+ {y:2020,t:"j",a:["A. Ads","M. Iskander","S. Bless","M. Omidvar"],ti:"Visualizing the effect of fin length on torpedo anchor penetration and pullout using a transparent soil",v:"Ocean Engineering, 216, 108021",f:"2020-ads-fin-length-ocean-eng",drive:"https://drive.google.com/file/d/1py3SfXP-ad2denI4gSrsupkzBm0wOboo/view"},
+ {y:2020,t:"j",a:["A. Ads","M. Iskander","S. Bless"],ti:"Soil-projectile interaction during penetration of a transparent clay simulant",v:"Acta Geotechnica, 15, 815–826",doi:"10.1007/s11440-020-00921-z",f:"2020-ads-transparent-clay-acta",drive:"https://drive.google.com/file/d/1SqHmudJmnsZ_lw-SO6b6F_S5hvLgkWAR/view"},
+ {y:2020,t:"j",a:["A. Ads","M. Iskander","S. Bless"],ti:"Shear strength of a synthetic transparent soft clay using a miniature ball penetrometer (MBP) test",v:"Geotechnical Testing Journal, 43(5)",doi:"10.1520/GTJ20190020",f:"2020-ads-mbp-gtj",drive:"https://drive.google.com/file/d/1UhLl2s1ddxkcm5PdPnTzyMgYr_97x2r5/view"},
+ {y:2020,t:"c",a:["A. Ads","M. Omidvar","S. Bless","M. Iskander"],ti:"Static and dynamic analysis of torpedo anchor penetration and pullout in cohesive soils",v:"Geo-Congress 2020, GSP 317, ASCE, pp. 283–292",doi:"10.1061/9780784482803.031",f:"2020-ads-torpedo-static-dynamic-gsp",drive:"https://drive.google.com/file/d/1pvAGgzYWIi3XXmTXbB3lvJ0_vG602wyI/view"},
+ {y:2020,t:"c",a:["A. Ads","M. Iskander","A. Nazir"],ti:"3D ground movements due to tunnel face collapse",v:"Geo-Congress 2020, GSP 316, ASCE"},
+ {y:2020,t:"c",a:["G. Pippin","A. Ads","M. Iskander"],ti:"Influence of footing shape on the bearing capacity of soft clay",v:"Geo-Congress 2020, GSP 315, ASCE, pp. 379–388"},
+ {y:2020,t:"c",a:["A. Ads","M. Omidvar","S. Bless","M. Iskander"],ti:"Effect of fin shape on the penetration and pullout of torpedo anchors in marine clays",v:"ISFOG 2020, DFI, pp. 332–341"},
+ {y:2020,t:"c",a:["S. Bless","A. Ads","M. Iskander","M. Omidvar"],ti:"Impact and penetration of a transparent cohesive soil",v:"AIP Conference Proceedings, 2272, 120002",doi:"10.1063/12.0000896",f:"2020-bless-transparent-cohesive-aip",drive:"https://drive.google.com/file/d/1A4zoqQ6_nUuBzpsN4JNhhRo5wLUTztTT/view"},
+ {y:2020,t:"c",a:["S. Bless","M. Omidvar","M. Iskander","A. Ads"],ti:"Rate dependent penetration of dry sand",v:"AIP Conference Proceedings, 2272, 110001",doi:"10.1063/12.0000897",f:"2020-bless-rate-dependent-dry-sand-aip",drive:"https://drive.google.com/file/d/1HSwVnE-c9m5a3wpiXTbhOChALAkJCXhq/view"},
+ {y:2020,t:"c",a:["B. Kenneally","M. Omidvar","S. Bless","M. Iskander"],ti:"Observations of velocity-dependent drag and bearing stress in sand penetration",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2020, pp. 29–35",f:"2020-kenneally-drag-bearing-sem",drive:"https://drive.google.com/file/d/1donmhRvWBFhJW6SsFIP4-HKYA2OLbgbx/view"},
+ {y:2020,t:"o",a:["I.L. Guzman","M. Iskander","S. Bless"],ti:"A comparison of half and quarter space penetration into granular media",v:"CUNY Academic Works, New York City College of Technology",url:"https://academicworks.cuny.edu/ny_pubs/767",f:"2020-guzman-half-quarter-space",drive:"https://drive.google.com/file/d/1RD4NaiAmMUU6qZxcr4RTSixSLeY37V7C/view"},
+ {y:2019,t:"b",a:["M. Omidvar","S. Bless","M. Iskander"],ti:"Recent insights into penetration of sand and similar granular materials",v:"In T.J. Vogler and D.A. Fredenburg (eds.), Shock Phenomena in Granular and Porous Materials, Springer, pp. 137–163",doi:"10.1007/978-3-030-23002-9",f:"2019-omidvar-recent-insights-chapter",drive:"https://drive.google.com/file/d/1xaJ4BTENhnKMvACeRM4wrRVoET8BWjYE/view"},
+ {y:2019,t:"c",a:["A. Ads","M. Omidvar","S. Bless","M. Iskander"],ti:"Visualization of torpedo pile penetration and pullout in transparent synthetic soil representative of soft marine clays",v:"Geo-Congress 2019, GSP 307, ASCE, pp. 387–397",doi:"10.1061/9780784482094.035",f:"2019-ads-torpedo-pile-gsp",drive:"https://drive.google.com/file/d/14_OPVUwjIprMaXQo5XnfrgivTVZrgV_L/view"},
+ {y:2019,t:"p",a:["S. Bless","M. Omidvar","A. Ads","M. Iskander"],ti:"Rate dependence of penetration in sandy soils",v:"APS Topical Conference on Shock Compression of Condensed Matter, Portland, OR",url:"https://meetings.aps.org/Meeting/SHOCK19/Session/L5.2"},
+ {y:2018,t:"c",a:["S.J. Bless","M. Omidvar","M. Iskander"],ti:"Poncelet coefficients for dry sand",v:"AIP Conference Proceedings, 1979, 110001",doi:"10.1063/1.5044920",f:"2018-bless-poncelet-coefficients-aip",drive:"https://drive.google.com/file/d/1UlQN_fgS96TkwALrlX_o3icIJYG26Upl/view"},
+ {y:2018,t:"p",a:["A. Ads","S. Bless","M. Iskander"],ti:"Projectile penetration into a synthetic clay",v:"Mach Conference 2018, Annapolis, MD"},
+ {y:2018,t:"c",a:["M. Omidvar", "M.A. Baksh", "A. De"],ti:"Hydrocode modeling of torpedo anchor installation in soils",v:"IFCEE 2018, GSP 294, ASCE, pp. 103–110",doi:"10.1061/9780784481578.011",f:"2018-omidvar-hydrocode-torpedo-ifcee",drive:"https://drive.google.com/file/d/1CBR7IPFL9VmDFNQKwTVhm94FMzCRnyNR/view"},
+ {y:2017,t:"c",a:["M. Omidvar","M. Iskander"],ti:"Soil deformations during finless torpedo installation",v:"Geotechnical Frontiers 2017, GSP 280, ASCE, pp. 389–397",doi:"10.1061/9780784480472.041",f:"2017-omidvar-finless-torpedo-gsp",drive:"https://drive.google.com/file/d/1c7a2cC8Z3MQBlvh9DAQzusjlK1JpOWqg/view"},
+ {y:2016,t:"j",a:["M. Omidvar", "M. Iskander", "S. Bless"],ti:"Soil–projectile interactions during low velocity penetration",v:"International Journal of Impact Engineering, 93, 211–221",doi:"10.1016/j.ijimpeng.2016.02.015",f:"2016-omidvar-soil-projectile-interactions-ijie",drive:"https://drive.google.com/file/d/1hwrs1U-zr7YtmLeSwNkaR7tayNcQxf4X/view"},
+ {y:2016,t:"j",a:["A. Cave", "S. Roslyakov", "M. Iskander", "S. Bless"],ti:"Design and performance of a laboratory pneumatic gun for soil ballistic applications",v:"Experimental Techniques, 40, 541–553",doi:"10.1007/s40799-016-0055-3",f:"2016-cave-pneumatic-gun-exp-tech",drive:"https://drive.google.com/file/d/1fEJHWEkfIRFVWmhZ2ML5a1z35UqhqJbN/view"},
+ {y:2015,t:"j",a:["M. Omidvar", "J. Doreau Malioche", "S. Bless", "M. Iskander"],ti:"Phenomenology of rapid projectile penetration into granular soils",v:"International Journal of Impact Engineering, 85, 146–160",doi:"10.1016/j.ijimpeng.2015.06.002",f:"2015-omidvar-phenomenology-penetration-ijie",drive:"https://drive.google.com/file/d/1xA9_8akc7sXB5noOzaLFVN87OlxD54PP/view"},
+ {y:2015,t:"j",a:["I.L. Guzman", "M. Iskander", "S. Bless"],ti:"Observations of projectile penetration into a transparent soil",v:"Mechanics Research Communications, 70, 4–11",doi:"10.1016/j.mechrescom.2015.08.008",f:"2015-guzman-transparent-soil-penetration-mrc",drive:"https://drive.google.com/file/d/1iCW4D3xTIc8GOatkP8kDHyCsv-Jst5Z9/view"},
+ {y:2015,t:"j",a:["M. Omidvar", "J. Doreau Malioche", "Z. Chen", "M. Iskander", "S. Bless"],ti:"Visualizing kinematics of dynamic penetration in granular media using transparent soils",v:"Geotechnical Testing Journal, 38(5), 656–672",doi:"10.1520/GTJ20140206",f:"2015-omidvar-visualizing-kinematics-gtj",drive:"https://drive.google.com/file/d/1kFd9zUC1z7Wl13VB2ow9_K8dKyghiy_O/view"},
+ {y:2015,t:"j",a:["E. Suescun-Florez", "M. Omidvar", "M. Iskander", "S. Bless"],ti:"Review of high strain rate testing of granular soils",v:"Geotechnical Testing Journal, 38(4), 511–536",doi:"10.1520/GTJ20140267",f:"2015-suescun-florez-high-strain-rate-review-gtj",drive:"https://drive.google.com/file/d/1cUh1HkiY504vCLphcr9bWNa1F5Slbolj/view"},
+ {y:2015,t:"j",a:["E. Suescun-Florez", "S. Kashuk", "M. Iskander", "S. Bless"],ti:"Predicting the uniaxial compressive response of granular media over a wide range of strain rates using the strain energy density concept",v:"Journal of Dynamic Behavior of Materials, 1, 330–346",doi:"10.1007/s40870-015-0028-0",f:"2015-suescun-florez-strain-energy-jdbm",drive:"https://drive.google.com/file/d/1r940Jy_YgWFO-aj_gSj5P3ws3R7YaVKL/view"},
+ {y:2015,t:"j",a:["E. Suescun-Florez", "M. Iskander", "S. Bless"],ti:"A model to predict strain rate dependency of dry silica sand in triaxial compression",v:"Journal of Dynamic Behavior of Materials, 1, 447–461",doi:"10.1007/s40870-015-0039-x",f:"2015-suescun-florez-triaxial-rate-model-jdbm",drive:"https://drive.google.com/file/d/1lTFQuvdzvkLmZ1HmVZZa-PXUVXzoO4RC/view"},
+ {y:2015,t:"c",a:["E. Suescun-Florez", "I.L. Guzman", "S. Bless", "M. Iskander"],ti:"Particle size reduction in granular materials during rapid penetration",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2015, pp. 219–228",doi:"10.1007/978-3-319-22452-7_31",f:"2015-suescun-florez-particle-size-reduction-sem",drive:"https://drive.google.com/file/d/1nWizFLfGKyO8C1UBsQ--qbUljE6FDZsn/view"},
+ {y:2015,t:"c",a:["M. Baamer", "E. Suescun-Florez", "N. Machairas", "M. Iskander"],ti:"Strain rate dependency of sand response under uniaxial monotonic loading",v:"IFCEE 2015, ASCE, pp. 171–181",doi:"10.1061/9780784479087.018",f:"2015-baamer-strain-rate-sand-ifcee",drive:"https://drive.google.com/file/d/1aaNB8RlwlntIl_vlFAD5BGOEl4CxUDLP/view"},
+ {y:2015,t:"b",a:["M. Iskander", "S. Bless", "M. Omidvar"],ti:"Introduction (Chapter 1)",v:"In M. Iskander, S. Bless and M. Omidvar, Rapid Penetration into Granular Media, Elsevier, pp. 1–9",doi:"10.1016/B978-0-12-800868-3.00001-8",f:"2015-iskander-ch1-introduction-book",drive:"https://drive.google.com/file/d/1Fdjh7DiGK3lXDb6Q3jKjj9mjVtfa3YXm/view"},
+ {y:2015,t:"b",a:["M. Iskander", "M. Omidvar", "S. Bless"],ti:"Behavior of granular media under high strain-rate loading (Chapter 2)",v:"In M. Iskander, S. Bless and M. Omidvar, Rapid Penetration into Granular Media, Elsevier, pp. 11–63",doi:"10.1016/B978-0-12-800868-3.00002-X",f:"2015-iskander-ch2-high-strain-rate-book",drive:"https://drive.google.com/file/d/1S32_hLvUWdUgoRoH6w2QpXSrMTCz3c5y/view"},
+ {y:2015,t:"b",a:["S. Bless", "M. Omidvar", "M. Iskander"],ti:"High-speed penetration of granular geomaterials (Chapter 4)",v:"In M. Iskander, S. Bless and M. Omidvar, Rapid Penetration into Granular Media, Elsevier, pp. 93–144",doi:"10.1016/B978-0-12-800868-3.00004-3",f:"2015-bless-ch4-high-speed-penetration-book",drive:"https://drive.google.com/file/d/1JM6c6rclc2vHBJHrcHvEdWkU09dvTVSx/view"},
+ {y:2015,t:"b",a:["M. Omidvar", "S. Bless", "M. Iskander"],ti:"Global observations and post mortem analysis of penetration in sand (Chapter 5)",v:"In M. Iskander, S. Bless and M. Omidvar, Rapid Penetration into Granular Media, Elsevier, pp. 145–185",doi:"10.1016/B978-0-12-800868-3.00005-5",f:"2015-omidvar-ch5-global-observations-book",drive:"https://drive.google.com/file/d/1DKk1oQrvh-zgEsMvQ2y97nwBMoY1qykR/view"},
+ {y:2015,t:"b",a:["M. Omidvar", "M. Iskander", "S. Bless"],ti:"Mesoscale observations of dynamic penetration in granular media using transparent soils (Chapter 12)",v:"In M. Iskander, S. Bless and M. Omidvar, Rapid Penetration into Granular Media, Elsevier, pp. 377–413",doi:"10.1016/B978-0-12-800868-3.00012-2",f:"2015-omidvar-ch12-mesoscale-observations-book",drive:"https://drive.google.com/file/d/19mSYBEarBY75oeb6uo9h0coNDI7RUxQt/view"},
+ {y:2015,t:"b",a:["M. Iskander", "S. Bless", "M. Omidvar"],ti:"Summary and conclusions (Chapter 13)",v:"In M. Iskander, S. Bless and M. Omidvar, Rapid Penetration into Granular Media, Elsevier, pp. 415–425",doi:"10.1016/B978-0-12-800868-3.00013-4",f:"2015-iskander-ch13-summary-book",drive:"https://drive.google.com/file/d/18M-LLbZxzQYNGZM19QqCGnAhu00AjWGP/view"},
+ {y:2014,t:"j",a:["M. Omidvar", "M. Iskander", "S. Bless"],ti:"Response of granular media to rapid penetration",v:"International Journal of Impact Engineering, 66, 60–82",doi:"10.1016/j.ijimpeng.2013.12.004",f:"2014-omidvar-granular-media-rapid-penetration-ijie",drive:"https://drive.google.com/file/d/1UsJ9sYcUU-EfaeLTz0jOPcXAidKuw5Uh/view"},
+ {y:2014,t:"j",a:["R. Peden", "M. Omidvar", "S. Bless", "M. Iskander"],ti:"Photonic Doppler velocimetry for study of rapid penetration into sand",v:"Geotechnical Testing Journal, 37(1), 1–12",doi:"10.1520/GTJ20130037",f:"2014-peden-pdv-rapid-penetration-gtj",drive:"https://drive.google.com/file/d/1oZ_XqI4kiBNvnyr4fcUfTeYlnhadaeOe/view"},
+ {y:2014,t:"j",a:["I.L. Guzman", "M. Iskander", "S. Bless", "C. Qi"],ti:"Terminal depth of penetration of spherical projectiles in transparent granular media",v:"Granular Matter, 16, 829–842",doi:"10.1007/s10035-014-0528-y",f:"2014-guzman-terminal-depth-granular-matter",drive:"https://drive.google.com/file/d/1mnrA37Aq_lq2YFFh-gdsT6aLG-LcfqEQ/view"},
+ {y:2014,t:"j",a:["Z. Chen", "M. Omidvar", "M. Iskander", "S. Bless"],ti:"Modelling of projectile penetration using transparent soils",v:"International Journal of Physical Modelling in Geotechnics, 14(3), 68–79",doi:"10.1680/ijpmg.14.00003",f:"2014-chen-transparent-soil-penetration-ijpmg",drive:"https://drive.google.com/file/d/14ZSVCuscwt7Tf6ch2b2_3QxaWJ5UOrrE/view"},
+ {y:2014,t:"c",a:["M. Omidvar", "Z. Chen", "S. Bless", "M. Iskander"],ti:"Scale bridging interactions during penetration of granular materials",v:"Dynamic Behavior of Materials, Vol. 1, SEM 2014, pp. 335–340",doi:"10.1007/978-3-319-06995-1_47",f:"2014-omidvar-scale-bridging-sem",drive:"https://drive.google.com/file/d/1nclz85TXCT68n4X1YKBcU8f9WyLAzg2X/view"},
+ {y:2012,t:"j",a:["M. Omidvar", "M. Iskander", "S. Bless"],ti:"Stress-strain behavior of sand at high strain rates",v:"International Journal of Impact Engineering, 49, 192–213",doi:"10.1016/j.ijimpeng.2012.03.004",f:"2012-omidvar-sand-high-strain-rates-ijie",drive:"https://drive.google.com/file/d/136ZCtI1eWKe8PrOOz4gvFB9ONceq1_pL/view"},
+ {y:2011,t:"j",a:["P.C. Chu", "J.M. Bushnell", "C. Fan", "K.P. Watson"],ti:"Modeling of underwater bomb trajectory for mine clearance",v:"Journal of Defense Modeling and Simulation, 8(1), 25–36",doi:"10.1177/1548512910387807",f:"2011-chu-underwater-bomb-trajectory-jdms",drive:"https://drive.google.com/file/d/1M6kwFwbJ-77iX8mmtrb7TQ5xsYOQJB9y/view"},
+ {y:2011,t:"j",a:["P.C. Chu", "C. Fan"],ti:"Probability density function of underwater bomb trajectory deviation due to stochastic ocean surface slope",v:"Journal of Dynamic Systems, Measurement, and Control, 133(3), 031002",doi:"10.1115/1.4003378",f:"2011-chu-bomb-trajectory-pdf-jdsmc",drive:"https://drive.google.com/file/d/1sxdKvV_ALgPTh174EDK3C4xNd__ljU6t/view"},
+ {y:2009,t:"j",a:["P.C. Chu"],ti:"Mine impact burial prediction from one to three dimensions",v:"Applied Mechanics Reviews, 62(1), 010802",doi:"10.1115/1.3013823",f:"2009-chu-mine-impact-burial-review-amr",drive:"https://drive.google.com/file/d/1O-cWhAHHAyhKwgWluD9FRFF298Yxpboc/view"},
+ {y:2009,t:"c",a:["S.J. Bless", "D.T. Berry", "B. Pedersen", "W. Lawhorn"],ti:"Sand penetration by high-speed projectiles",v:"AIP Conference Proceedings, 1195, 1361–1364",doi:"10.1063/1.3295061",f:"2009-bless-sand-penetration-high-speed-aip",drive:"https://drive.google.com/file/d/1AH_uLQMSMG7fUnsRwzQwrcF5mSgwex1K/view"},
+ {y:2009,t:"c",a:["P.C. Chu"],ti:"Development of 6-DOF model for underwater bomb trajectory prediction with application to the stand-off assault breaching weapon fuse improvement (SOABWFI)",v:"European Undersea Defense Technology Conference 2009",url:"https://hdl.handle.net/10945/36210",f:"2009-chu-6dof-underwater-bomb-eudt",drive:"https://drive.google.com/file/d/1trQ4LmMuXjbH1yCIkzqmnxlQ5680NKRB/view"},
+ {y:2007,t:"j",a:["P.C. Chu", "C. Fan"],ti:"Mine-impact burial model (IMPACT35) verification and improvement using sediment bearing factor method",v:"IEEE Journal of Oceanic Engineering, 32(1), 34–48",doi:"10.1109/JOE.2007.890942",f:"2007-chu-impact35-bearing-factor-joe",drive:"https://drive.google.com/file/d/1XFrn2-GYd3K5rVk53qhKqNNp5jQrQFz7/view"},
+ {y:2006,t:"c",a:["P.C. Chu", "G. Ray", "P. Fleischer", "P. Gefken"],ti:"Bomb strike experiment for mine countermeasure",v:"Seventh International Symposium on Technology and the Mine Problem, Monterey, CA",url:"https://hdl.handle.net/10945/36251",f:"2006-chu-bomb-strike-experiment-symposium",drive:"https://drive.google.com/file/d/1EIUyapjmUSnXEEqKrnVAnMizgZoCSClS/view"},
+ {y:2005,t:"j",a:["P.C. Chu", "C. Fan"],ti:"Pseudocylinder parametrization for mine impact burial prediction",v:"Journal of Fluids Engineering, 127(6), 1215–1220",f:"2005-chu-pseudocylinder-mine-burial-jfe",drive:"https://drive.google.com/file/d/1CsnNgCIPTJH_LnvVwIk5cSijQ0CymLMu/view"},
+ {y:2002,t:"c",a:["P.C. Chu", "T.B. Smith", "S.D. Haeger"],ti:"Mine impact burial prediction experiment",v:"Journal of Counter-Ordnance Technology (Fifth International Symposium on Technology and the Mine Problem)",url:"https://hdl.handle.net/10945/36322",f:"2002-chu-mine-impact-burial-experiment",drive:"https://drive.google.com/file/d/12KW5Dyje6sKrn6C0XwdgmPzgy717PP2D/view"},
+].filter(p => p.f && p.drive);
+
+/* SERDP project for each paper, taken from the grant numbers in each PDF's acknowledgments */
+const SERDP = {"2024-chu-general-poncelet-preprint": ["MR23-3855"], "2026-morkos-penetrator-stability-geo-congress": ["MR23-3855"], "2020-ads-fin-length-ocean-eng": ["MR19-1277"], "2020-ads-transparent-clay-acta": ["MR19-1277"], "2020-bless-rate-dependent-dry-sand-aip": ["MR19-1277"], "2020-bless-transparent-cohesive-aip": ["MR19-1277"], "2020-kenneally-drag-bearing-sem": ["MR19-1277"], "2021-guzman-cratering-granular-matter": ["MR19-1277"], "2022-bless-cone-cylinder-sem": ["MR19-1277"], "2022-grace-vertical-range-sem": ["MR19-1277"], "2022-white-drop-tower-sem": ["MR19-1277"], "2023-ads-anchor-shape-acta": ["MR19-1277"], "2023-dinotte-nose-shape-sem": ["MR19-1277"], "2023-mercurio-rate-dependence-sem": ["MR19-1277"], "2024-ads-clayey-sand-gsp": ["MR19-1277"], "2024-ads-fin-width-ocean-eng": ["MR19-1277"], "2024-dinotte-stratified-sem": ["MR19-1277", "MR23-3855"], "2024-giacomo-vertical-launcher-exp-tech": ["MR19-1277"], "2024-mercurio-fs-pdv-acta": ["MR19-1277"], "2024-morkos-munitions-clay-gsp": ["MR19-1277"], "2024-omidvar-pdv-ijie": ["MR19-1277"], "2024-omidvar-sand-response-granular-matter": ["MR19-1277"], "2025-ads-kaolin-strain-rate-acta": ["MR19-1277", "MR23-3855"], "2025-dinotte-cpt-informed-cgj": ["MR19-1277"], "2025-dinotte-hydraulic-exp-tech": ["MR19-1277", "MR23-3855"], "2025-mercurio-deceleration-acta": ["MR19-1277"], "2025-mercurio-geoponcelet-jgge": ["MR23-3855"], "2025-morkos-applied-sciences": ["MR23-3855"], "2025-morkos-defence-technology": ["MR23-3855"], "2025-omidvar-layered-sand-jgge": ["MR19-1277", "MR23-3855"], "2026-dinotte-instability-ijie": ["MR19-1277", "MR23-3855"], "2026-dinotte-kaolin-rheology-acta": ["MR23-3855"]};
+PUBS.forEach(p => p.sp = SERDP[p.f] || []);
+
+/* Author filters: every author on the listed papers, by last name, alphabetical */
+const lastName = n => n.split(" ").slice(-1)[0];
+/* Author filters are rebuilt from the papers in the selected SERDP project.
+   Under "All research", authors with 3 or fewer papers share one "Other authors" filter;
+   a selected project lists every author on its own. */
+let MINOR = new Set();
+
+const state = {q:"", members:new Set(), type:"all", proj:new Set(), years:new Set()};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const memberOf = name => TEAM.includes(lastName(name));
+const has = (p, key) => key === "others" ? p.a.some(n => MINOR.has(lastName(n))) : p.a.some(n => n.endsWith(" " + key));
+
+function hl(text){
+  const s = esc(text);
+  if(!state.q) return s;
+  const q = state.q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return s.replace(new RegExp("(" + esc(q) + ")", "gi"), "<mark>$1</mark>");
+}
+function authorHTML(p){
+  return p.a.map(n => {
+    const cls = n.endsWith("Iskander") ? "pi" : (memberOf(n) ? "team" : "");
+    return cls ? `<span class="${cls}">${hl(n)}</span>` : hl(n);
+  }).join(", ");
+}
+function citation(p){
+  return `${p.a.join(", ")} (${p.y}). ${p.ti}. ${p.v}.` + (p.doi ? ` https://doi.org/${p.doi}` : "");
+}
+/* skip names one filter group, so that group's counts reflect every other selection */
+function matches(p, skip){
+  if(skip !== "type" && state.type !== "all" && p.t !== state.type) return false;
+  if(skip !== "members" && state.members.size && ![...state.members].some(k => has(p,k))) return false;
+  if(state.proj.size && !p.sp.some(k => state.proj.has(k))) return false;
+  if(skip !== "years" && state.years.size && !state.years.has(p.y)) return false;
+  if(state.q){
+    const hay = (p.ti + " " + p.a.join(" ") + " " + p.v + " " + p.y).toLowerCase();
+    if(!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function renderStats(){
+  const j = PUBS.filter(p => p.t==="j").length;
+  const years = PUBS.map(p => p.y);
+  $("#stats").innerHTML =
+    `<div class="stat"><b>${PUBS.length}</b><span>Publications</span></div>` +
+    `<div class="stat"><b>${j}</b><span>Journal articles</span></div>` +
+    `<div class="stat"><b>${Math.min(...years)}–${String(Math.max(...years)).slice(2)}</b><span>Years</span></div>`;
+}
+
+const inScope = p => !state.proj.size || p.sp.some(k => state.proj.has(k));
+const TYPE_LABELS = [["j","Journal"],["c","Conference"],["b","Chapters"],["p","Talks"],["o","Other"]];
+
+function chipEl(id, label, n, pressed, title, onClick){
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.id = id;
+  b.setAttribute("aria-pressed", pressed);
+  if(title) b.title = title;
+  b.innerHTML = `${label} <span class="n">${n}</span>`;
+  b.addEventListener("click", onClick);
+  return b;
+}
+function clearGroup(el){ el.querySelectorAll(".chip").forEach(c => c.remove()); }
+
+/* Rebuild author, type and year filters. Which authors get their own filter depends on the
+   selected project; every count reflects all the other current selections. */
+function buildFacets(){
+  const scope = PUBS.filter(inScope);
+  const count = {};
+  scope.forEach(p => new Set(p.a.map(lastName)).forEach(k => count[k] = (count[k]||0) + 1));
+  // group small authors only under "All research"; a selected project lists every author
+  MINOR = state.proj.size ? new Set() : new Set(Object.keys(count).filter(k => count[k] <= 3));
+  // drop selections that no longer exist in this project
+  [...state.members].forEach(k => { if(!scope.some(p => has(p,k))) state.members.delete(k); });
+  [...state.years].forEach(y => { if(!scope.some(p => p.y===y)) state.years.delete(y); });
+  if(state.type !== "all" && !scope.some(p => p.t===state.type)) state.type = "all";
+
+  const forMembers = PUBS.filter(p => matches(p, "members"));
+  const forType = PUBS.filter(p => matches(p, "type"));
+  const forYears = PUBS.filter(p => matches(p, "years"));
+  const show = (n, on) => n > 0 || on;
+
+  const m = $("#members"); clearGroup(m);
+  m.appendChild(chipEl("m-all", "All", forMembers.length, !state.members.size, "", () => { state.members.clear(); render(); }));
+  const keys = Object.keys(count).filter(k => !MINOR.has(k)).sort((a,b) => a.localeCompare(b));
+  if(MINOR.size) keys.push("others");
+  keys.forEach(k => {
+    const n = forMembers.filter(p => has(p,k)).length, on = state.members.has(k);
+    if(!show(n, on)) return;
+    const label = k==="others" ? "Other authors" : k;
+    const title = k==="others" ? "Authors with 3 or fewer papers: " + [...MINOR].sort((a,b) => a.localeCompare(b)).join(", ") : k;
+    m.appendChild(chipEl("m-"+k, label, n, on, title, () => {
+      state.members.has(k) ? state.members.delete(k) : state.members.add(k);
+      render();
+    }));
+  });
+
+  const t = $("#types"); clearGroup(t);
+  t.appendChild(chipEl("t-all", "All", forType.length, state.type==="all", "", () => { state.type = "all"; render(); }));
+  TYPE_LABELS.forEach(([k,label]) => {
+    const n = forType.filter(p => p.t===k).length, on = state.type===k;
+    if(show(n, on)) t.appendChild(chipEl("t-"+k, label, n, on, "", () => { state.type = k; render(); }));
+  });
+
+  const y = $("#years"); clearGroup(y);
+  y.appendChild(chipEl("y-all", "All", forYears.length, !state.years.size, "", () => { state.years.clear(); render(); }));
+  [...new Set(scope.map(p => p.y))].sort((a,b) => b-a).forEach(yr => {
+    const n = forYears.filter(p => p.y===yr).length, on = state.years.has(yr);
+    if(show(n, on)) y.appendChild(chipEl("y-"+yr, yr, n, on, "", () => {
+      state.years.has(yr) ? state.years.delete(yr) : state.years.add(yr);
+      render();
+    }));
+  });
+}
+
+function setProject(k){
+  state.proj.clear();
+  if(k && k !== "all") state.proj.add(k);
+  document.querySelectorAll("#projects .pcard").forEach(c => c.setAttribute("aria-pressed", c.id === "p-" + (state.proj.size ? k : "all")));
+  buildFacets();
+}
+
+function renderProjectCards(){
+  const pr = $("#projects");
+  const pcard = (k, num, title, n) => {
+    const b = document.createElement("button");
+    b.className = "pcard"; b.type = "button"; b.id = "p-" + k;
+    b.setAttribute("aria-pressed", k==="all");
+    b.innerHTML = `<span class="pc-num">${num}</span><span class="pc-title">${esc(title)}</span><span class="pc-n"><b>${n}</b> publications</span>`;
+    b.addEventListener("click", () => { setProject(k); render(); });
+    pr.appendChild(b);
+  };
+  pcard("all", "All research", "Every publication by the group and its PIs", PUBS.length);
+  PROJECTS.slice().sort((a,b) => a.num.localeCompare(b.num)).forEach(x =>
+    pcard(x.num, "SERDP " + x.num, x.title + (x.status.startsWith("Completed") ? " (completed)" : " (ongoing)"), PUBS.filter(p => p.sp.includes(x.num)).length));
+}
+
+function render(){
+  const list = PUBS.filter(p => matches(p));
+  buildFacets();
+  const filtered = list.length !== PUBS.length;
+  $("#resultLine").textContent = filtered ? `Showing ${list.length} of ${PUBS.length} publications` : "";
+  $("#resultLine").hidden = !filtered;
+  if(!list.length){
+    $("#record").innerHTML = `<div class="empty">No publications match these filters. <button type="button" id="reset">Clear filters</button></div>`;
+    $("#reset").addEventListener("click", reset);
+    return;
+  }
+  const byYear = {};
+  list.forEach(p => (byYear[p.y] ||= []).push(p));
+  $("#record").innerHTML = Object.keys(byYear).sort((a,b) => b-a).map(y => `
+    <section class="year" aria-labelledby="y${y}">
+      <h2 id="y${y}">${y}<small>${byYear[y].length} item${byYear[y].length>1?"s":""}</small></h2>
+      <ol class="pubs">${byYear[y].map(p => {
+        const i = PUBS.indexOf(p);
+        const pdf = p.f ? `<a class="pdf" href="${p.drive}" target="_blank" rel="noopener">PDF ↗${p.fl ? ` <span class="oa">${p.fl}</span>` : ""}</a>` : "";
+        const link = p.doi ? `<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI ↗</a>`
+                   : p.url ? `<a href="${p.url}" target="_blank" rel="noopener">Abstract ↗</a>` : "";
+        return `<li class="pub">
+          <div class="type ${p.t}"><i></i><span>${TYPES[p.t]}</span></div>
+          <h3 class="title">${hl(p.ti)}</h3>
+          <p class="authors">${authorHTML(p)}</p>
+          <p class="venue">${hl(p.v)}</p>
+          <div class="actions">${pdf}${link}<button type="button" data-cite="${i}">Copy citation</button></div>
+        </li>`;}).join("")}</ol>
+    </section>`).join("");
+}
+
+function reset(){
+  state.q = ""; state.type = "all"; state.members.clear(); state.years.clear();
+  $("#q").value = "";
+  setProject("all");
+  render();
+}
+
+/* ---------- People rendering ---------- */
+function avatar(p){
+  return p.photo
+    ? `<img class="mono photo" src="${p.photo}" alt="Portrait of ${esc(p.name)}" width="480" height="480">`
+    : `<div class="mono" aria-hidden="true">${p.initials}</div>`;
+}
+const roleTags = p => [].concat(p.role).map(r => `<span class="rtag${r.startsWith("PI") ? " pi" : ""}">${esc(r)}</span>`).join("");
+function renderPeople(){
+  const card = (k, lead) => {
+    const p = PEOPLE[k];
+    return `<a class="card${lead?" lead":""}" href="#${k}">
+      ${avatar(p)}
+      <div>
+        <p class="role-label">${roleTags(p)}</p>
+        <h3>${p.name}</h3>
+        <p class="pos">${p.pos}</p>
+        <p class="sum">${p.sum}</p>
+        <div class="go">View profile and media →</div>
+      </div>
+    </a>`;
+  };
+  $("#peopleRoot").innerHTML = `
+    <div class="cards pi-list">${PEOPLE_ORDER.map(k => card(k, true)).join("")}</div>`;
+}
+
+function renderProfile(k){
+  const p = PEOPLE[k];
+  const media = ALL_MEDIA.filter(m => m.who.has(p.name)).map(m => `<li>
+      <div class="m-src">${esc(m.src)}${m.date ? `<span>${esc(m.date)}</span>` : ""}</div>
+      <div class="m-title"><a href="${m.url}" target="_blank" rel="noopener">${esc(m.title)} ↗</a>${m.note ? `<p>${esc(m.note)}</p>` : ""}</div>
+    </li>`).join("");
+  $("#profileRoot").innerHTML = `
+    <a class="back" href="#pis">← All PIs</a>
+    <div class="prof-head">
+      ${avatar(p)}
+      <div>
+        <p class="role-label">${roleTags(p)}</p>
+        <h2>${p.name}<small>${p.post}</small></h2>
+        <p class="pos">${p.pos}</p>
+      </div>
+    </div>
+    <div class="prof-body">
+      <div>
+        <h3>Biography</h3>
+        <div class="bio">${p.bio.map(t => `<p>${t}</p>`).join("")}</div>
+        <h3>Highlights</h3>
+        <ul class="hl">${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+        <h3>In the news, media and talks</h3>
+        <ol class="media">${media}</ol>
+      </div>
+      <aside class="facts" aria-label="At a glance">
+        <dl>
+          ${p.facts.map(([dt,dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join("")}
+          <div><dt>Profiles</dt><dd class="links">${p.links.map(([l,u]) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</dd></div>
+        </dl>
+      </aside>
+    </div>`;
+}
+
+function studentMedia(name){
+  const items = ALL_MEDIA.filter(m => m.who.has(name));
+  if(!items.length) return "";
+  return `<div class="smedia"><span>In the news</span>${items.map(m => `<a href="${m.url}" target="_blank" rel="noopener">${esc(m.src)}${m.date ? ", " + esc(m.date) : ""}: ${esc(m.title)} ↗</a>`).join("")}</div>`;
+}
+const slug = n => "s-" + n.toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
+const STUDENT_BY_SLUG = {};
+STUDENTS.forEach(g => g.people.forEach(st => { st.slug = slug(st.name); st.group = g.group; STUDENT_BY_SLUG[st.slug] = st; }));
+const studentRole = st => st.group.startsWith("Current") ? "Current student" : st.group.startsWith("Ph.D.") ? "Ph.D. alumni" : st.group.startsWith("Visiting") ? "Visiting researcher or contributor" : "M.S. and graduate alumni";
+const studentAvatar = st => st.profile ? avatar(PEOPLE[st.profile]) : avatar(st);
+const clip = (t, n) => t && t.length > n ? t.slice(0, t.lastIndexOf(" ", n)) + "…" : (t || "");
+
+function renderStudents(){
+  $("#studentsRoot").innerHTML = STUDENTS.map(g => `
+    <section class="sgroup">
+      <h2 class="sgroup-h">${g.group}<span>${g.people.length}</span></h2>
+      <div class="cards scards">${g.people.map(st => `
+        <a class="card scard" href="#${st.slug}">
+          ${studentAvatar(st)}
+          <div>
+            <p class="role-label">${esc(st.deg)}${g.group.startsWith("Current") ? '<span class="badge">Current</span>' : ""}</p>
+            <h3>${esc(st.name)}</h3>
+            <p class="pos">${esc(st.inst)}${st.year ? " · " + esc(st.year) : ""}</p>
+            <p class="sline">${esc(clip(st.thesis || st.topic, 110))}</p>
+            ${st.awards ? `<p class="acount">\u2605 ${st.awards.length} award${st.awards.length > 1 ? "s" : ""}</p>` : ""}
+            <div class="go">View details →</div>
+          </div>
+        </a>`).join("")}
+      </div>
+    </section>`).join("");
+}
+
+function renderStudentProfile(st){
+  const news = ALL_MEDIA.filter(m => m.who.has(st.name)).map(m => `<li>
+      <div class="m-src">${esc(m.src)}${m.date ? `<span>${esc(m.date)}</span>` : ""}</div>
+      <div class="m-title"><a href="${m.url}" target="_blank" rel="noopener">${esc(m.title)} ↗</a>${m.note ? `<p>${esc(m.note)}</p>` : ""}</div>
+    </li>`).join("");
+  const nPubs = st.filter ? PUBS.filter(p => has(p, st.filter)).length : 0;
+  const links = [...(st.links || [])];
+  $("#profileRoot").innerHTML = `
+    <a class="back" href="#students">← All students</a>
+    <div class="prof-head">
+      ${studentAvatar(st)}
+      <div>
+        <p class="role-label">${studentRole(st)}</p>
+        <h2>${esc(st.name)}</h2>
+        <p class="pos">${esc(st.deg)} · ${esc(st.inst)}${st.year ? " · " + esc(st.year) : ""}</p>
+      </div>
+    </div>
+    <div class="prof-body">
+      <div>
+        <h3>Research</h3>
+        ${st.thesis ? `<p class="sthesis">${esc(st.thesis)}</p>` : ""}
+        ${st.topic ? `<div class="bio"><p>${esc(st.topic)}</p></div>` : ""}
+        ${!st.thesis && !st.topic ? `<p class="muted">Research details to come.</p>` : ""}
+        ${st.awards ? `<h3>Awards and honors</h3><ul class="hl">${st.awards.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+        ${news ? `<h3>In the news</h3><ol class="media">${news}</ol>` : ""}
+      </div>
+      <aside class="facts" aria-label="At a glance">
+        <dl>
+          <div><dt>Degree</dt><dd>${esc(st.deg)}${st.year ? ", " + esc(st.year) : ""}</dd></div>
+          <div><dt>Institution</dt><dd>${esc(st.inst)}</dd></div>
+          ${st.prior ? `<div><dt>Earlier degrees</dt><dd>${esc(st.prior).replace(/ · /g,"<br>")}</dd></div>` : ""}
+          ${st.now ? `<div><dt>Now</dt><dd>${esc(st.now)}</dd></div>` : ""}
+          ${links.length ? `<div><dt>Profiles</dt><dd class="links">${links.map(([l,u]) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</dd></div>` : ""}
+          ${st.profile ? `<div><dt>Group role</dt><dd class="links"><a href="#${st.profile}">Co-PI profile →</a></dd></div>` : ""}
+          ${nPubs ? `<div><dt>Publications</dt><dd class="links"><button type="button" class="linkbtn" data-filter="${st.filter}">See ${nPubs} paper${nPubs > 1 ? "s" : ""} →</button></dd></div>` : ""}
+        </dl>
+      </aside>
+    </div>`;
+}
+
+/* jump from a project card to its publications */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-project]");
+  if(!b) return;
+  reset();
+  setProject(b.dataset.project);
+  render();
+  location.hash = "publications";
+});
+
+/* jump from a student to their filtered publications */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-filter]");
+  if(!b) return;
+  reset();
+  state.members.add(b.dataset.filter);
+  buildFacets();
+  render();
+  location.hash = "publications";
+});
+
+function renderProjects(){
+  $("#projectsRoot").innerHTML = `<div class="proj">${PROJECTS.map(p => `
+    <article class="proj-card">
+      <div class="proj-num"><b>SERDP ${p.num}</b><span>${esc(p.status)}</span></div>
+      <h2>${esc(p.title)}</h2>
+      <dl>
+        <dt>Lead</dt><dd>${esc(p.lead)}</dd>
+        <dt>Team</dt><dd>${esc(p.team)}</dd>
+        <dt>Partners</dt><dd>${esc(p.partners)}</dd>
+      </dl>
+      <p>${esc(p.sum)}</p>
+      <div class="proj-links"><button type="button" class="go" data-project="${p.num}">View ${PUBS.filter(x => x.sp.includes(p.num)).length} publications from this project →</button>
+      <a class="go" href="${p.url}" target="_blank" rel="noopener">View on the SERDP website ↗</a></div>
+    </article>`).join("")}</div>`;
+}
+
+const mediaState = {years:new Set(), who:new Set()};
+const mediaYear = m => (String(m.date||"").match(/(19|20)\d\d/) || ["Undated"])[0];
+const mediaMatch = (m, skip) =>
+  (skip==="years" || !mediaState.years.size || mediaState.years.has(mediaYear(m))) &&
+  (skip==="who" || !mediaState.who.size || [...m.who].some(n => mediaState.who.has(n)));
+function renderMedia(){
+  const years = [...new Set(ALL_MEDIA.map(mediaYear))].sort((a,b) => a==="Undated" ? 1 : b==="Undated" ? -1 : b.localeCompare(a));
+  const people = [...new Set(ALL_MEDIA.flatMap(m => [...m.who]))].sort((a,b) => a.localeCompare(b));
+  const chip = (kind, val, n) => (!n && !mediaState[kind].has(val)) ? "" : `<button type="button" class="chip" data-mf="${kind}" data-v="${esc(val)}" aria-pressed="${mediaState[kind].has(val)}">${esc(val)} <span class="n">${n}</span></button>`;
+  const allChip = (kind, n) => `<button type="button" class="chip" data-mall="${kind}" aria-pressed="${!mediaState[kind].size}">All <span class="n">${n}</span></button>`;
+  const list = ALL_MEDIA.filter(m => mediaMatch(m));
+  const any = mediaState.years.size || mediaState.who.size;
+  $("#mediaRoot").innerHTML = `
+    <div class="mfilters">
+      <div class="group" role="group" aria-label="Person"><span class="group-label">Person</span>${allChip("who", ALL_MEDIA.filter(m => mediaMatch(m,"who")).length)}${people.map(n => chip("who", n, ALL_MEDIA.filter(m => m.who.has(n) && mediaMatch(m,"who")).length)).join("")}</div>
+      <div class="group" role="group" aria-label="Year"><span class="group-label">Year</span>${allChip("years", ALL_MEDIA.filter(m => mediaMatch(m,"years")).length)}${years.map(y => chip("years", y, ALL_MEDIA.filter(m => mediaYear(m)===y && mediaMatch(m,"years")).length)).join("")}</div>
+      <p class="result-line"${any ? "" : " hidden"}>Showing ${list.length} of ${ALL_MEDIA.length} items · <button type="button" class="linkbtn" data-mclear>Clear filters</button></p>
+    </div>
+    ${list.length ? `<ol class="media">${list.map(m => `<li>
+      <div class="m-src">${esc(m.src)}${m.date ? `<span>${esc(m.date)}</span>` : ""}</div>
+      <div class="m-title"><a href="${m.url}" target="_blank" rel="noopener">${esc(m.title)} ↗</a>${m.note ? `<p>${esc(m.note)}</p>` : ""}
+        <div class="who">${[...m.who].sort((a,b) => a.localeCompare(b)).map(n => `<span>${esc(n)}</span>`).join("")}</div></div>
+    </li>`).join("")}</ol>` : `<div class="empty">No media items match these filters.</div>`}`;
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-mf]");
+  if(c){
+    const set = mediaState[c.dataset.mf], v = c.dataset.v;
+    set.has(v) ? set.delete(v) : set.add(v);
+    renderMedia(); return;
+  }
+  const a = e.target.closest("[data-mall]");
+  if(a){ mediaState[a.dataset.mall].clear(); renderMedia(); return; }
+  if(e.target.closest("[data-mclear]")){ mediaState.years.clear(); mediaState.who.clear(); renderMedia(); }
+});
+
+/* ---------- Router ---------- */
+const LEDES = {
+  publications:"Journal articles, conference papers and talks by Prof. Magued Iskander with group members Abdelaziz Ads, Boules Morkos, Joseph Dinotte and Sophia Mercurio. The topics are high-speed penetration into clay and sand, photonic Doppler velocimetry, transparent soils and torpedo anchors.",
+  people:"The principal investigator and co-principal investigators who lead the group's research on rapid penetration into soils.",
+  students:"Doctoral and master's students, past and present, who carried out the group's experiments, simulations and models."
+};
+function route(){
+  const h = (location.hash || "").replace("#","");
+  const isProfile = PEOPLE[h] !== undefined;
+  const student = STUDENT_BY_SLUG[h];
+  const view = (isProfile || student) ? "profile" : ((h === "pis" || h === "people") ? "people" : ["students","projects","media"].includes(h) ? h : "publications");
+  ["publications","people","students","projects","media","profile"].forEach(v => { $("#view-" + v).hidden = view !== v; });
+  const navOn = student ? "students" : view === "profile" ? "people" : view;
+  ["publications","people","students","projects","media"].forEach(v => {
+    const a = $("#nav-" + v);
+    if(v === navOn) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  const titles = {publications:"Publications", people:"PIs", students:"Students", projects:"SERDP Projects", media:"In the Media"};
+  $("#heroSub").textContent = isProfile ? PEOPLE[h].name : student ? student.name : titles[view];
+  $("#heroLede").textContent = isProfile ? PEOPLE[h].pos : student ? `${student.deg} · ${student.inst}` : "";
+  $("#heroLede").hidden = !(isProfile || student);
+  $("#stats").hidden = view !== "publications";
+  if(view === "people") renderPeople();
+  if(view === "students") renderStudents();
+  if(view === "projects") renderProjects();
+  if(view === "media") renderMedia();
+  if(isProfile) renderProfile(h);
+  if(student) renderStudentProfile(student);
+  document.title = view === "publications" ? "Ballistic Studies Group Publications"
+    : (isProfile ? PEOPLE[h].name : student ? student.name : titles[view]) + " · Ballistic Studies Group";
+}
+
+$("#record").addEventListener("click", async e => {
+  const b = e.target.closest("[data-cite]");
+  if(!b) return;
+  const text = citation(PUBS[+b.dataset.cite]);
+  try{ await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+  catch(err){ b.textContent = "Copy blocked: select the text instead"; }
+  setTimeout(() => { b.textContent = "Copy citation"; }, 1800);
+});
+$("#q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0,0); });
+
+renderStats(); renderProjectCards(); buildFacets(); render(); route();
+</script>
+</body>
+</html>
